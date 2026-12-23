@@ -15,7 +15,8 @@
   "scripts": {
     "start": "node index.js",
     "readathon": "node tools/readathon-cli.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js tests/nukiyasu.test.js",
+    "test:integration": "node --test --test-isolation=none tests/nukiyasu.mongo.test.js"
   },
   "keywords": [],
   "author": "",

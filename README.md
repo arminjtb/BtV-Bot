@@ -68,6 +68,7 @@ Los secretos viven solo en `.env` (permisos `600`). `.env.template` no contiene 
 - `/practicar nivel:<btv1..btv9> preguntas:<1-50> [cancelar]`: modo práctica con el motor nativo (por defecto 10 aciertos); no da roles, no afecta Elo/promesas y no tiene límite de fallos; al terminar muestra aciertos/fallos/precisión. También funciona en hilos del canal de quiz.
 - `/perfil [miembro]`: tarjeta PNG Hanny (`events/generate_profile_card.py`, `lib/profileCard.js`) con avatar, rol y progreso de niveles (9 hexágonos), siguiente nivel, Elo/puesto/récord de duelos, racha, winrate, cumpleaños y fecha de ingreso; fallback a embed. Muestra de ejemplo en `/home/armin/Downloads/perfil-hanny-ejemplo.png`.
 - `/ayuda`: guía interactiva ephemeral con botones para Roles y quizzes, Duelos, Inmersión, Social y lista de Comandos (`commands/slash/ayuda.js`, botones `ayuda:*` en `events/interactionCreate.js`).
+- `/logros [miembro]`: 24 medallas Hanny (8 categorías × bronce/plata/oro) con tarjeta PNG de lista (`events/generate_achievement_card.py`, `lib/achievements.js`, `lib/achievementCard.js`, arte oficial en `assets/logros/`), contadores en Mongo (`logro:<id>`, kind `achievement`) y anuncio público en el canal de felicitaciones al desbloquear. Categorías: mensajes escritos, tiempo en VC (`GuildVoiceStates` + `events/voiceStateUpdate.js`), duelos jugados, duelos ganados, preguntas correctas, velocidad (acierto ≤3s), racha de victorias y constancia (días activos seguidos, hora de México).
 
 ## KOReader
 

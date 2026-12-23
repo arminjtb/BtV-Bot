@@ -70,6 +70,7 @@ function sectionEmbed(section) {
     embed.setDescription(
       "**Umaru y el club**\n" +
       "• `/perfil [miembro]` → tarjeta Hanny con nivel, siguiente rol, Elo, récord de duelos, cumpleaños y antigüedad.\n" +
+      "• `/logros [miembro]` → tus medallas Hanny (bronce/plata/oro) y el progreso de cada categoría.\n" +
       "• `/cumpleanos poner|ver|borrar|no-me-interesa` → registra tu cumpleaños para que Umaru te felicite; `no-me-interesa` desactiva los recordatorios.\n" +
       "• `/hora poner|ver|borrar` → guárdale tu hora local actual para que sepa cuándo es tarde para ti.\n" +
       "• `/steam vincular|umbral|estado|probar|desvincular` → wishlist con avisos por DM cuando hay descuentos.\n" +
@@ -83,7 +84,7 @@ function sectionEmbed(section) {
       "**Inmersión**\n" +
       "`/link` · `/log` · `/borrar-log` · `/ranking` · `/media` · `/inmersion-activa` · `/readathon` · `/calendario` · `/voting` · `/koreader` · `/bookmarks`\n\n" +
       "**Quizzes y duelos**\n" +
-      "`/quiz` · `/next` · `/practicar` · `/duelo` · `/perfil`\n\n" +
+      "`/quiz` · `/next` · `/practicar` · `/duelo` · `/perfil` · `/logros`\n\n" +
       "**Social**\n" +
       "`/cumpleanos` · `/hora` · `/steam` · `/updates`\n\n" +
       "**Personajes y eventos**\n" +

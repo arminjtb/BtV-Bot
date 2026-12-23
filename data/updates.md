@@ -1,10 +1,7 @@
 **Actualización de Umaru**
 Resumen de lo nuevo y mejorado
 
-**Quiz y acceso**
-- Panel con dos opciones: **Hacer quiz ahora** o **Lo haré después**.
-- Si eliges después, entras con acceso provisional y Umaru te recuerda que tienes el quiz pendiente.
-- Al aprobarlo recibes tu bienvenida.
+**Quiz**
 - El quiz ya vive dentro de Umaru: eliges `btv1`…`btv9` y respondes en hiragana, katakana o romaji.
 - 50 aciertos para aprobar (8s por pregunta). Límite de fallos: `btv1` 5, `btv2–btv6` 10, `btv7–btv9` 5.
 - Tras cada ronda se muestra la respuesta correcta y su significado.

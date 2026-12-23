@@ -207,9 +207,9 @@ def header(draw, W, title, subtitle, right_label, accent, accent_deep):
     draw_hex(draw, 78, 74, 22, fill=accent, outline=INK, width=3)
     draw_hex(draw, 78, 74, 12, fill=PAPER, outline=accent_deep, width=1)
     draw_hex(draw, 78, 74, 5, fill=accent_deep)
-    draw.text((116, 42), title, font=mincho(36) if has_jp(title) else serif(34, 680), fill=INK)
-    spaced(draw, 118, 90, subtitle, _sub_font(subtitle, 11), MUTED, spacing=2.6)
-    spaced(draw, W - 76, 52, right_label, sans(12, True), MUTED, spacing=2.8, anchor="r")
+    draw.text((116, 38), title, font=mincho(40) if has_jp(title) else serif(38, 680), fill=INK)
+    spaced(draw, 118, 90, subtitle, _sub_font(subtitle, 13), MUTED, spacing=2.4)
+    spaced(draw, W - 76, 52, right_label, sans(13, True), MUTED, spacing=2.8, anchor="r")
     draw.line((64, 138, W - 64, 138), fill=(*GOLD, 150), width=1)
 
 
@@ -231,7 +231,7 @@ def card_single(data):
     px0, py0 = W - 64 - pw, 52
     draw.rounded_rectangle((px0, py0, px0 + pw, py0 + ph), radius=22, fill=accent, outline=INK, width=2)
     draw_hex(draw, px0 + 28, py0 + ph / 2, 9, fill=mix(accent, PAPER, 0.55), outline=INK, width=1)
-    spaced(draw, px0 + 46, py0 + 16, meta["label"].upper(), sans(13, True), INK, spacing=2.6)
+    draw.text((px0 + 46 + (pw - 58) / 2, py0 + ph / 2 - 1), meta["label"].upper(), font=sans(14, True), fill=INK, anchor="mm")
 
     cx, cy, rad = W // 2, 456, 218
     big = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
@@ -273,7 +273,7 @@ def card_single(data):
 
 def card_list(data):
     cats = data.get("categories", [])[:8]
-    W, H = 1400, 1720
+    W, H = 1400, 1860
     accent = hex_rgb("#C99A2E")
     accent_deep = mix(accent, INK, 0.42)
     canvas, draw = textured_canvas(W, H, accent, 44)
@@ -281,24 +281,24 @@ def card_list(data):
 
     # ── Cabecera de usuario ───────────────────────────────────────────────
     username = data.get("username") or "Usuario"
-    uf = fit(mincho if has_jp(username) else (lambda s: serif(s, 660)), username, 860, 44, 18)
-    draw.text((76, 162), username, font=uf, fill=INK)
-    draw_hex(draw, 86, 248, 8, fill=accent, outline=INK, width=1)
-    spaced(draw, 104, 238, "LOGROS DESBLOQUEADOS", sans(11, True), MUTED, spacing=2.6)
+    uf = fit(mincho if has_jp(username) else (lambda s: serif(s, 660)), username, 860, 50, 20)
+    draw.text((76, 158), username, font=uf, fill=INK)
+    draw_hex(draw, 88, 256, 9, fill=accent, outline=INK, width=1)
+    spaced(draw, 108, 245, "LOGROS DESBLOQUEADOS", sans(13, True), MUTED, spacing=2.4)
 
     total = int(data.get("total", 24))
     count = int(data.get("unlockedCount", 0))
-    draw.text((W - 76, 156), "%d / %d" % (count, total), font=serif(62, 720), fill=INK, anchor="ra")
-    spaced(draw, W - 78, 242, "MEDALLAS", sans(11, True), MUTED, spacing=2.8, anchor="r")
-    draw.line((64, 288, W - 64, 288), fill=(*GOLD, 150), width=1)
+    draw.text((W - 76, 150), "%d / %d" % (count, total), font=serif(68, 720), fill=INK, anchor="ra")
+    spaced(draw, W - 78, 246, "MEDALLAS", sans(13, True), MUTED, spacing=2.8, anchor="r")
+    draw.line((64, 298, W - 64, 298), fill=(*GOLD, 150), width=1)
 
     # ── Rejilla 2 × 4: una medalla (o espacio vacío) por categoría ────────
     tier_order = ["bronze", "silver", "gold"]
     margin_x = 64
     gap_x = 26
     cell_w = (W - margin_x * 2 - gap_x) // 2
-    row_h = 326
-    top = 312
+    row_h = 358
+    top = 322
     for idx, cat in enumerate(cats):
         col = idx % 2
         row = idx // 2
@@ -311,14 +311,13 @@ def card_list(data):
         cnt = len(unlocked_tiers)
 
         # medalla / espacio vacío
-        mx, my, mr = x0 + 142, y0 + 132, 86
+        mx, my, mr = x0 + 144, y0 + 138, 90
         if top_tier:
             meta = TIER_META[top_tier]
             paste_medal(canvas, draw, slug, top_tier, mx, my, mr - 8, locked=False, rim=True)
             label = meta["label"].upper()
             pill_fill, pill_ink, pill_outline = meta["mid"], INK, INK
         else:
-            # espacio vacío con relieve de moneda sin acuñar
             draw.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=PAPER_DARK, outline=(*INK, 150), width=3)
             draw.ellipse((mx - mr + 12, my - mr + 12, mx + mr - 12, my + mr - 12), outline=(*GOLD, 80), width=1)
             draw_hex(draw, mx, my, 22, fill=None, outline=(*INK, 52), width=2)
@@ -326,28 +325,27 @@ def card_list(data):
             label = "VACÍO"
             pill_fill, pill_ink, pill_outline = None, MUTED, (*INK, 80)
 
-        # pill del rango debajo de la medalla
-        pw, ph = 126, 28
-        px0, py0 = mx - pw // 2, y0 + 236
+        # pill del rango debajo de la medalla (texto centrado)
+        pw, ph = 146, 32
+        px0, py0 = mx - pw // 2, y0 + 248
         if pill_fill:
-            draw.rounded_rectangle((px0, py0, px0 + pw, py0 + ph), radius=14, fill=pill_fill, outline=pill_outline, width=2)
-            spaced(draw, mx, py0 + ph // 2, label, sans(10, True), pill_ink, spacing=2.2, anchor="mm")
+            draw.rounded_rectangle((px0, py0, px0 + pw, py0 + ph), radius=16, fill=pill_fill, outline=pill_outline, width=2)
         else:
-            draw.rounded_rectangle((px0, py0, px0 + pw, py0 + ph), radius=14, outline=pill_outline, width=1)
-            spaced(draw, mx, py0 + ph // 2, label, sans(10, True), pill_ink, spacing=2.2, anchor="mm")
+            draw.rounded_rectangle((px0, py0, px0 + pw, py0 + ph), radius=16, outline=pill_outline, width=1)
+        draw.text((mx, py0 + ph / 2 - 1), label, font=sans(13, True), fill=pill_ink, anchor="mm")
 
         # textos de la categoría
-        tx = x0 + 276
-        spaced(draw, tx, y0 + 38, cat.get("category", ""), _sub_font(cat.get("category", ""), 11), MUTED, spacing=2.6)
-        draw.text((tx, y0 + 56), cat.get("jp", ""), font=mincho(37), fill=INK)
-        draw.text((tx, y0 + 106), cat.get("es", ""), font=serif(19, 600), fill=INK_SOFT)
+        tx = x0 + 282
+        spaced(draw, tx, y0 + 34, cat.get("category", ""), _sub_font(cat.get("category", ""), 13), MUTED, spacing=2.4)
+        draw.text((tx, y0 + 52), cat.get("jp", ""), font=mincho(44), fill=INK)
+        draw.text((tx, y0 + 114), cat.get("es", ""), font=serif(23, 620), fill=INK_SOFT)
 
         # siguiente rango + barra de progreso
         next_t = next((t for t in tiers if not t.get("unlocked")), None)
-        bx0, bx1, by = tx, x0 + cell_w - 14, y0 + 178
-        spaced(draw, bx0, y0 + 146, "SIGUIENTE" if next_t else "ESTADO", sans(10, True), MUTED, spacing=2.4)
-        draw.text((bx1, y0 + 144), "%d/3" % cnt, font=serif(16, 660), fill=INK, anchor="ra")
-        draw.rounded_rectangle((bx0, by, bx1, by + 12), radius=6, fill=PAPER_DARK, outline=(*INK, 70), width=1)
+        bx0, bx1, by = tx, x0 + cell_w - 12, y0 + 196
+        spaced(draw, bx0, y0 + 160, "SIGUIENTE" if next_t else "ESTADO", sans(12, True), MUTED, spacing=2.4)
+        draw.text((bx1, y0 + 156), "%d/3" % cnt, font=serif(19, 660), fill=INK, anchor="ra")
+        draw.rounded_rectangle((bx0, by, bx1, by + 14), radius=7, fill=PAPER_DARK, outline=(*INK, 70), width=1)
         if next_t:
             prog = max(0.0, min(1.0, float(next_t.get("ratio", 0))))
             gt = cat.get("progressText") or "Progreso"
@@ -357,19 +355,19 @@ def card_list(data):
         fillw = int((bx1 - bx0) * prog)
         if fillw > 6:
             bar_color = accent if not top_tier else TIER_META[top_tier]["mid"]
-            draw.rounded_rectangle((bx0, by, bx0 + fillw, by + 12), radius=6, fill=bar_color, outline=accent_deep, width=1)
-        draw.text(((bx0 + bx1) // 2, y0 + 226), gt, font=serif(15, 560), fill=INK_SOFT, anchor="mm")
+            draw.rounded_rectangle((bx0, by, bx0 + fillw, by + 14), radius=7, fill=bar_color, outline=accent_deep, width=1)
+        draw.text(((bx0 + bx1) // 2, y0 + 250), gt, font=serif(18, 560), fill=INK_SOFT, anchor="mm")
 
         # separadores finos
-        draw.line((x0, y0 + row_h - 18, x0 + cell_w, y0 + row_h - 18), fill=(*GOLD, 75), width=1)
+        draw.line((x0, y0 + row_h - 20, x0 + cell_w, y0 + row_h - 20), fill=(*GOLD, 75), width=1)
         if col == 0:
-            draw.line((x0 + cell_w + gap_x // 2, y0 + 30, x0 + cell_w + gap_x // 2, y0 + row_h - 44),
+            draw.line((x0 + cell_w + gap_x // 2, y0 + 30, x0 + cell_w + gap_x // 2, y0 + row_h - 46),
                       fill=(*GOLD, 60), width=1)
 
     draw.line((64, H - 88, W - 64, H - 88), fill=(*GOLD, 110), width=1)
-    spaced(draw, 64, H - 70, "BTV · LOGROS", sans(11, True), MUTED, spacing=2.4)
-    draw.text((W // 2, H - 66), "アチーブメント", font=jp_sans(12), fill=MUTED, anchor="mm")
-    spaced(draw, W - 64, H - 70, data.get("footer", "inmersión · quizzes · duelos"), sans(11, True), MUTED,
+    spaced(draw, 64, H - 68, "BTV · LOGROS", sans(12, True), MUTED, spacing=2.4)
+    draw.text((W // 2, H - 64), "アチーブメント", font=jp_sans(13), fill=MUTED, anchor="mm")
+    spaced(draw, W - 64, H - 68, data.get("footer", "inmersión · quizzes · duelos"), sans(12, True), MUTED,
            spacing=2.2, anchor="r")
     return canvas.convert("RGB").resize((W, H), Image.LANCZOS)
 

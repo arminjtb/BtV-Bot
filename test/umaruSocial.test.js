@@ -50,7 +50,7 @@ test("frases sociales: 17 categorías, 10 frases por tono (incluido owner) y pla
       assert.equal(new Set(list).size, 10, `${category}/${tone} tiene repetidas`);
       for (const line of list) {
         assert.ok(line.includes("{target}"), `${category}/${tone} sin {target}`);
-        assert.ok(!/\{(?!target\}|days\}|years\}|time\})[a-zA-Z_]+\}/.test(line), `${category}/${tone} placeholder raro: ${line}`);
+        assert.ok(!/\{(?!target\}|days\}|years\}|time\}|word\})[a-zA-Z_]+\}/.test(line), `${category}/${tone} placeholder raro: ${line}`);
       }
     }
   }
@@ -188,6 +188,20 @@ test("reacciones emocionales y elogios de idioma: detectan ejemplos correctos", 
   assert.equal(social.detectPraiseLanguage("<@123> hello everyone how are you"), "praiseEnglish");
   assert.equal(social.detectPraiseLanguage("hola, ¿cómo están todos?"), null);
   assert.equal(social.detectPraiseLanguage("jeje ok"), null);
+
+  // Enlaces, embeds y el nombre del autor en japonés no cuentan como japonés escrito.
+  assert.equal(social.detectPraiseLanguage("https://youtu.be/abc 日本語のタイトル"), "praiseJapanese");
+  assert.equal(social.detectPraiseLanguage("[日本語の動画](https://youtu.be/abc)"), null);
+  assert.equal(social.detectPraiseLanguage("https://例え.jp/日本語"), null);
+  assert.equal(social.detectPraiseLanguage("今日はいい天気", { authorNames: ["ゆうと"] }), "praiseJapanese");
+  assert.equal(social.detectPraiseLanguage("ゆうと", { authorNames: ["ゆうと"] }), null);
+
+  // Reacciones: usa la palabra real que escribió el usuario, no una fija.
+  assert.deepEqual(social.detectReaction("jajaja qué bueno"), { category: "reactLaugh", word: "jajaja" });
+  assert.deepEqual(social.detectReaction("www"), { category: "reactLaugh", word: "www" });
+  assert.deepEqual(social.detectReaction("草"), { category: "reactLaugh", word: "草" });
+  assert.deepEqual(social.detectReaction("<:草:12345>"), null);
+  assert.equal(social.detectReactionCategory("mira https://ejemplo.com/草"), null);
 });
 
 test("evento normal: responde a mención y a regreso tras ausencia", async () => {

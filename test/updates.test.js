@@ -18,8 +18,8 @@ function fakeInteraction({ userId = config.UMARU.ownerId } = {}) {
 
 test("updates: el archivo existe y trae las secciones actuales", () => {
   const text = readUpdatesMessage();
-  assert.ok(text.includes("ACTUALIZACIÓN DE UMARU"));
-  for (const heading of ["Quiz y acceso", "Duelos", "Tarjetas y rankings", "Umaru", "Steam Wishlist"]) {
+  assert.ok(text.includes("Actualización de Umaru"));
+  for (const heading of ["Quiz", "Duelos", "Tarjetas y perfil", "Logros", "Umaru", "Steam"]) {
     assert.ok(text.includes(heading), `falta la sección ${heading}`);
   }
 });

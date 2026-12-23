@@ -30,7 +30,7 @@ import {
   claimServerAnniversaryGreeting,
   claimWeekendGreeting,
   detectPraiseLanguage,
-  detectReactionCategory,
+  detectReaction,
   getActiveServerAnniversary,
   isMentionOrReplyToBot,
   markBotReply,
@@ -191,8 +191,15 @@ export default {
         }
       }
 
+      // Nombres del autor: si su nick está en japonés no debe contar como japonés escrito.
+      const authorNames = [
+        message.member?.displayName,
+        message.author?.globalName,
+        message.author?.username
+      ].filter(Boolean);
+
       // 8) Elogio por escribir en japonés o inglés: una vez al día por miembro.
-      const praiseCategory = detectPraiseLanguage(message.content);
+      const praiseCategory = detectPraiseLanguage(message.content, { authorNames });
       if (praiseCategory
         && canSendSpontaneous(userId, message.channel.id, nowMs)
         && await claimDailyPraise(db, { userId, dateKey, now })) {
@@ -202,13 +209,14 @@ export default {
       }
 
       // 9) Reacción emocional por palabra clave: probabilidad + cooldown por miembro.
-      const reactionCategory = detectReactionCategory(message.content);
+      const reaction = detectReaction(message.content, { authorNames });
+      const reactionCategory = reaction?.category;
       if (reactionCategory
         && canReactToMood(userId, nowMs)
         && canSendSpontaneous(userId, message.channel.id, nowMs)) {
         if (Math.random() < REACTION_PROBABILITY) {
           markMoodReaction(userId, nowMs);
-          if (await replyWith(reactionCategory)) return;
+          if (await replyWith(reactionCategory, { word: reaction.word || "草" })) return;
         }
       }
 

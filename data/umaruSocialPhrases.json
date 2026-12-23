@@ -805,136 +805,136 @@
   },
   "reactLaugh": {
     "owner": [
-      "{target}、今日もお兄ちゃんに会えて嬉しいよ。 ¿Tanto te dio risa? 草。Me alegra verte reír. お兄ちゃんのことが大好きだよ。",
+      "{target}、今日もお兄ちゃんに会えて嬉しいよ。 ¿Tanto te dio risa? {word}。Me alegra verte reír. お兄ちゃんのことが大好きだよ。",
       "{target}、お兄ちゃん。 Jajaja, se te pegó el buen humor. 😆 いつもありがとう、お兄ちゃん。",
-      "{target}、お兄ちゃんに任せて。 www Contigo no se puede estar serio. ずっとお兄ちゃんの味方だよ。",
+      "{target}、お兄ちゃんに任せて。 {word} Contigo no se puede estar serio. ずっとお兄ちゃんの味方だよ。",
       "{target}、今日もお兄ちゃんに会えて嬉しいよ。 ¡Me estás contagiando la risa! あはは。 お兄ちゃんのことが大好きだよ。",
-      "{target}、お兄ちゃん。 ¿Usaste 草? Jajaja, muy bien usado. いつもありがとう、お兄ちゃん。",
+      "{target}、お兄ちゃん。 ¿Usaste {word}? Jajaja, muy bien usado. いつもありがとう、お兄ちゃん。",
       "{target}、お兄ちゃんに任せて。 Se nota que te estás divirtiendo. Eso me gusta. ずっとお兄ちゃんの味方だよ。",
       "{target}、今日もお兄ちゃんに会えて嬉しいよ。 Jajaja, pero ¿qué acabas de decir? 😂 お兄ちゃんのことが大好きだよ。",
       "{target}、お兄ちゃん。 Me hiciste reír también a mí. 笑った。 いつもありがとう、お兄ちゃん。",
       "{target}、お兄ちゃんに任せて。 ¡Buenísimo! El humor también es parte de la inmersión. ずっとお兄ちゃんの味方だよ。",
-      "{target}、今日もお兄ちゃんに会えて嬉しいよ。 ｗｗｗ ¿Leí bien eso? Jajaja. お兄ちゃんのことが大好きだよ。"
+      "{target}、今日もお兄ちゃんに会えて嬉しいよ。 {word} ¿Leí bien eso? Jajaja. お兄ちゃんのことが大好きだよ。"
     ],
     "none": [
-      "{target}、 ¿Tanto te dio risa? 草。Me alegra verte reír. これからよろしくね。",
+      "{target}、 ¿Tanto te dio risa? {word}。Me alegra verte reír. これからよろしくね。",
       "{target}、新入りさん。 Jajaja, se te pegó el buen humor. 😆 少しずつ慣れていこう。",
-      "{target}、 www Contigo no se puede estar serio. 分からないことは聞いてね。",
+      "{target}、 {word} Contigo no se puede estar serio. 分からないことは聞いてね。",
       "{target}、 ¡Me estás contagiando la risa! あはは。 これからよろしくね。",
-      "{target}、新入りさん。 ¿Usaste 草? Jajaja, muy bien usado. 少しずつ慣れていこう。",
+      "{target}、新入りさん。 ¿Usaste {word}? Jajaja, muy bien usado. 少しずつ慣れていこう。",
       "{target}、 Se nota que te estás divirtiendo. Eso me gusta. 分からないことは聞いてね。",
       "{target}、 Jajaja, pero ¿qué acabas de decir? 😂 これからよろしくね。",
       "{target}、新入りさん。 Me hiciste reír también a mí. 笑った。 少しずつ慣れていこう。",
       "{target}、 ¡Buenísimo! El humor también es parte de la inmersión. 分からないことは聞いてね。",
-      "{target}、 ｗｗｗ ¿Leí bien eso? Jajaja. これからよろしくね。"
+      "{target}、 {word} ¿Leí bien eso? Jajaja. これからよろしくね。"
     ],
     "btv1": [
-      "{target}、ハニー。 ¿Tanto te dio risa? 草。Me alegra verte reír. マイペースでいこう。",
+      "{target}、ハニー。 ¿Tanto te dio risa? {word}。Me alegra verte reír. マイペースでいこう。",
       "{target}、 Jajaja, se te pegó el buen humor. 😆 その調子で頑張って。",
-      "{target}、見習いさん。 www Contigo no se puede estar serio. 焦らず慣れていこうね。",
+      "{target}、見習いさん。 {word} Contigo no se puede estar serio. 焦らず慣れていこうね。",
       "{target}、ハニー。 ¡Me estás contagiando la risa! あはは。 マイペースでいこう。",
-      "{target}、 ¿Usaste 草? Jajaja, muy bien usado. その調子で頑張って。",
+      "{target}、 ¿Usaste {word}? Jajaja, muy bien usado. その調子で頑張って。",
       "{target}、見習いさん。 Se nota que te estás divirtiendo. Eso me gusta. 焦らず慣れていこうね。",
       "{target}、ハニー。 Jajaja, pero ¿qué acabas de decir? 😂 マイペースでいこう。",
       "{target}、 Me hiciste reír también a mí. 笑った。 その調子で頑張って。",
       "{target}、見習いさん。 ¡Buenísimo! El humor también es parte de la inmersión. 焦らず慣れていこうね。",
-      "{target}、ハニー。 ｗｗｗ ¿Leí bien eso? Jajaja. マイペースでいこう。"
+      "{target}、ハニー。 {word} ¿Leí bien eso? Jajaja. マイペースでいこう。"
     ],
     "btv2": [
-      "{target}、グリーンハニー。 ¿Tanto te dio risa? 草。Me alegra verte reír. 落ち着いていこう。",
+      "{target}、グリーンハニー。 ¿Tanto te dio risa? {word}。Me alegra verte reír. 落ち着いていこう。",
       "{target}、 Jajaja, se te pegó el buen humor. 😆 いい流れだね。",
-      "{target}、 www Contigo no se puede estar serio. 新緑の風みたいに爽やかに。",
+      "{target}、 {word} Contigo no se puede estar serio. 新緑の風みたいに爽やかに。",
       "{target}、グリーンハニー。 ¡Me estás contagiando la risa! あはは。 落ち着いていこう。",
-      "{target}、 ¿Usaste 草? Jajaja, muy bien usado. いい流れだね。",
+      "{target}、 ¿Usaste {word}? Jajaja, muy bien usado. いい流れだね。",
       "{target}、 Se nota que te estás divirtiendo. Eso me gusta. 新緑の風みたいに爽やかに。",
       "{target}、グリーンハニー。 Jajaja, pero ¿qué acabas de decir? 😂 落ち着いていこう。",
       "{target}、 Me hiciste reír también a mí. 笑った。 いい流れだね。",
       "{target}、 ¡Buenísimo! El humor también es parte de la inmersión. 新緑の風みたいに爽やかに。",
-      "{target}、グリーンハニー。 ｗｗｗ ¿Leí bien eso? Jajaja. 落ち着いていこう。"
+      "{target}、グリーンハニー。 {word} ¿Leí bien eso? Jajaja. 落ち着いていこう。"
     ],
     "btv3": [
-      "{target}、ブルーハニー。 ¿Tanto te dio risa? 草。Me alegra verte reír. 冷静にいこう。",
+      "{target}、ブルーハニー。 ¿Tanto te dio risa? {word}。Me alegra verte reír. 冷静にいこう。",
       "{target}、 Jajaja, se te pegó el buen humor. 😆 焦りは禁物だよ。",
-      "{target}、 www Contigo no se puede estar serio. 静かに見守ってる。",
+      "{target}、 {word} Contigo no se puede estar serio. 静かに見守ってる。",
       "{target}、ブルーハニー。 ¡Me estás contagiando la risa! あはは。 冷静にいこう。",
-      "{target}、 ¿Usaste 草? Jajaja, muy bien usado. 焦りは禁物だよ。",
+      "{target}、 ¿Usaste {word}? Jajaja, muy bien usado. 焦りは禁物だよ。",
       "{target}、 Se nota que te estás divirtiendo. Eso me gusta. 静かに見守ってる。",
       "{target}、ブルーハニー。 Jajaja, pero ¿qué acabas de decir? 😂 冷静にいこう。",
       "{target}、 Me hiciste reír también a mí. 笑った。 焦りは禁物だよ。",
       "{target}、 ¡Buenísimo! El humor también es parte de la inmersión. 静かに見守ってる。",
-      "{target}、ブルーハニー。 ｗｗｗ ¿Leí bien eso? Jajaja. 冷静にいこう。"
+      "{target}、ブルーハニー。 {word} ¿Leí bien eso? Jajaja. 冷静にいこう。"
     ],
     "btv4": [
-      "{target}、レッドハニー。 ¿Tanto te dio risa? 草。Me alegra verte reír. その勢いでいこう。",
+      "{target}、レッドハニー。 ¿Tanto te dio risa? {word}。Me alegra verte reír. その勢いでいこう。",
       "{target}、 Jajaja, se te pegó el buen humor. 😆 情熱を見せてくれ。",
-      "{target}、 www Contigo no se puede estar serio. 闘志は忘れずにな。",
+      "{target}、 {word} Contigo no se puede estar serio. 闘志は忘れずにな。",
       "{target}、レッドハニー。 ¡Me estás contagiando la risa! あはは。 その勢いでいこう。",
-      "{target}、 ¿Usaste 草? Jajaja, muy bien usado. 情熱を見せてくれ。",
+      "{target}、 ¿Usaste {word}? Jajaja, muy bien usado. 情熱を見せてくれ。",
       "{target}、 Se nota que te estás divirtiendo. Eso me gusta. 闘志は忘れずにな。",
       "{target}、レッドハニー。 Jajaja, pero ¿qué acabas de decir? 😂 その勢いでいこう。",
       "{target}、 Me hiciste reír también a mí. 笑った。 情熱を見せてくれ。",
       "{target}、 ¡Buenísimo! El humor también es parte de la inmersión. 闘志は忘れずにな。",
-      "{target}、レッドハニー。 ｗｗｗ ¿Leí bien eso? Jajaja. その勢いでいこう。"
+      "{target}、レッドハニー。 {word} ¿Leí bien eso? Jajaja. その勢いでいこう。"
     ],
     "btv5": [
-      "{target}、ブラックハニー。 ¿Tanto te dio risa? 草。Me alegra verte reír. 闇に飲まれるなよ。",
+      "{target}、ブラックハニー。 ¿Tanto te dio risa? {word}。Me alegra verte reír. 闇に飲まれるなよ。",
       "{target}、 Jajaja, se te pegó el buen humor. 😆 静かに構えていこう。",
-      "{target}、 www Contigo no se puede estar serio. 夜はまだこれからだ。",
+      "{target}、 {word} Contigo no se puede estar serio. 夜はまだこれからだ。",
       "{target}、ブラックハニー。 ¡Me estás contagiando la risa! あはは。 闇に飲まれるなよ。",
-      "{target}、 ¿Usaste 草? Jajaja, muy bien usado. 静かに構えていこう。",
+      "{target}、 ¿Usaste {word}? Jajaja, muy bien usado. 静かに構えていこう。",
       "{target}、 Se nota que te estás divirtiendo. Eso me gusta. 夜はまだこれからだ。",
       "{target}、ブラックハニー。 Jajaja, pero ¿qué acabas de decir? 😂 闇に飲まれるなよ。",
       "{target}、 Me hiciste reír también a mí. 笑った。 静かに構えていこう。",
       "{target}、 ¡Buenísimo! El humor también es parte de la inmersión. 夜はまだこれからだ。",
-      "{target}、ブラックハニー。 ｗｗｗ ¿Leí bien eso? Jajaja. 闇に飲まれるなよ。"
+      "{target}、ブラックハニー。 {word} ¿Leí bien eso? Jajaja. 闇に飲まれるなよ。"
     ],
     "btv6": [
-      "{target}、凶悪ハニーだ。 ¿Tanto te dio risa? 草。Me alegra verte reír. 気楽にいこうぜ。",
+      "{target}、凶悪ハニーだ。 ¿Tanto te dio risa? {word}。Me alegra verte reír. 気楽にいこうぜ。",
       "{target}、 Jajaja, se te pegó el buen humor. 😆 ワルくても礼儀は忘れるなよ。",
-      "{target}、 www Contigo no se puede estar serio. 楽しんでいけ。",
+      "{target}、 {word} Contigo no se puede estar serio. 楽しんでいけ。",
       "{target}、凶悪ハニーだ。 ¡Me estás contagiando la risa! あはは。 気楽にいこうぜ。",
-      "{target}、 ¿Usaste 草? Jajaja, muy bien usado. ワルくても礼儀は忘れるなよ。",
+      "{target}、 ¿Usaste {word}? Jajaja, muy bien usado. ワルくても礼儀は忘れるなよ。",
       "{target}、 Se nota que te estás divirtiendo. Eso me gusta. 楽しんでいけ。",
       "{target}、凶悪ハニーだ。 Jajaja, pero ¿qué acabas de decir? 😂 気楽にいこうぜ。",
       "{target}、 Me hiciste reír también a mí. 笑った。 ワルくても礼儀は忘れるなよ。",
       "{target}、 ¡Buenísimo! El humor también es parte de la inmersión. 楽しんでいけ。",
-      "{target}、凶悪ハニーだ。 ｗｗｗ ¿Leí bien eso? Jajaja. 気楽にいこうぜ。"
+      "{target}、凶悪ハニーだ。 {word} ¿Leí bien eso? Jajaja. 気楽にいこうぜ。"
     ],
     "btv7": [
-      "{target}、スーパーハニーだ！ ¿Tanto te dio risa? 草。Me alegra verte reír. ヒーローらしくいこう。",
+      "{target}、スーパーハニーだ！ ¿Tanto te dio risa? {word}。Me alegra verte reír. ヒーローらしくいこう。",
       "{target}、 Jajaja, se te pegó el buen humor. 😆 みんなの見本になるぞ。",
-      "{target}、 www Contigo no se puede estar serio. 正義の一歩を踏み出そう。",
+      "{target}、 {word} Contigo no se puede estar serio. 正義の一歩を踏み出そう。",
       "{target}、スーパーハニーだ！ ¡Me estás contagiando la risa! あはは。 ヒーローらしくいこう。",
-      "{target}、 ¿Usaste 草? Jajaja, muy bien usado. みんなの見本になるぞ。",
+      "{target}、 ¿Usaste {word}? Jajaja, muy bien usado. みんなの見本になるぞ。",
       "{target}、 Se nota que te estás divirtiendo. Eso me gusta. 正義の一歩を踏み出そう。",
       "{target}、スーパーハニーだ！ Jajaja, pero ¿qué acabas de decir? 😂 ヒーローらしくいこう。",
       "{target}、 Me hiciste reír también a mí. 笑った。 みんなの見本になるぞ。",
       "{target}、 ¡Buenísimo! El humor también es parte de la inmersión. 正義の一歩を踏み出そう。",
-      "{target}、スーパーハニーだ！ ｗｗｗ ¿Leí bien eso? Jajaja. ヒーローらしくいこう。"
+      "{target}、スーパーハニーだ！ {word} ¿Leí bien eso? Jajaja. ヒーローらしくいこう。"
     ],
     "btv8": [
-      "{target}、ゴールデンハニー。 ¿Tanto te dio risa? 草。Me alegra verte reír. 輝いていこう。",
+      "{target}、ゴールデンハニー。 ¿Tanto te dio risa? {word}。Me alegra verte reír. 輝いていこう。",
       "{target}、 Jajaja, se te pegó el buen humor. 😆 その光を絶やさずに。",
-      "{target}、 www Contigo no se puede estar serio. 黄金の風格を見せてくれ。",
+      "{target}、 {word} Contigo no se puede estar serio. 黄金の風格を見せてくれ。",
       "{target}、ゴールデンハニー。 ¡Me estás contagiando la risa! あはは。 輝いていこう。",
-      "{target}、 ¿Usaste 草? Jajaja, muy bien usado. その光を絶やさずに。",
+      "{target}、 ¿Usaste {word}? Jajaja, muy bien usado. その光を絶やさずに。",
       "{target}、 Se nota que te estás divirtiendo. Eso me gusta. 黄金の風格を見せてくれ。",
       "{target}、ゴールデンハニー。 Jajaja, pero ¿qué acabas de decir? 😂 輝いていこう。",
       "{target}、 Me hiciste reír también a mí. 笑った。 その光を絶やさずに。",
       "{target}、 ¡Buenísimo! El humor también es parte de la inmersión. 黄金の風格を見せてくれ。",
-      "{target}、ゴールデンハニー。 ｗｗｗ ¿Leí bien eso? Jajaja. 輝いていこう。"
+      "{target}、ゴールデンハニー。 {word} ¿Leí bien eso? Jajaja. 輝いていこう。"
     ],
     "btv9": [
-      "{target}、ハニーキング。 ¿Tanto te dio risa? 草。Me alegra verte reír. 王として堂々といこう。",
+      "{target}、ハニーキング。 ¿Tanto te dio risa? {word}。Me alegra verte reír. 王として堂々といこう。",
       "{target}、 Jajaja, se te pegó el buen humor. 😆 玉座にふさわしい振る舞いを。",
-      "{target}、 www Contigo no se puede estar serio. 頼りにしているぞ。",
+      "{target}、 {word} Contigo no se puede estar serio. 頼りにしているぞ。",
       "{target}、ハニーキング。 ¡Me estás contagiando la risa! あはは。 王として堂々といこう。",
-      "{target}、 ¿Usaste 草? Jajaja, muy bien usado. 玉座にふさわしい振る舞いを。",
+      "{target}、 ¿Usaste {word}? Jajaja, muy bien usado. 玉座にふさわしい振る舞いを。",
       "{target}、 Se nota que te estás divirtiendo. Eso me gusta. 頼りにしているぞ。",
       "{target}、ハニーキング。 Jajaja, pero ¿qué acabas de decir? 😂 王として堂々といこう。",
       "{target}、 Me hiciste reír también a mí. 笑った。 玉座にふさわしい振る舞いを。",
       "{target}、 ¡Buenísimo! El humor también es parte de la inmersión. 頼りにしているぞ。",
-      "{target}、ハニーキング。 ｗｗｗ ¿Leí bien eso? Jajaja. 王として堂々といこう。"
+      "{target}、ハニーキング。 {word} ¿Leí bien eso? Jajaja. 王として堂々といこう。"
     ]
   },
   "reactGreeting": {

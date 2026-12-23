@@ -64,6 +64,11 @@ Los secretos viven solo en `.env` (permisos `600`). `.env.template` no contiene 
   - **Importante**: el rol del bot debe estar por encima de `ハニー` (btv1) y del rol feo para poder asignarlos. Si el bot no puede crear/asignar el rol feo, configura `QUIZ_PROMISE_ROLE_ID` y revisa la jerarquía de roles.
 - `/nt-api`: interruptor en memoria para llamadas a la API de NihongoTracker (apagado por defecto al reiniciar).
 
+- **Significado en el quiz**: al revelar la respuesta en duelos o quiz individual se muestra también el `Comment` del CSV (significado/traducción) durante la pausa de ~2.2s.
+- `/practicar nivel:<btv1..btv9> preguntas:<1-50> [cancelar]`: modo práctica con el motor nativo (por defecto 10 aciertos); no da roles, no afecta Elo/promesas y no tiene límite de fallos; al terminar muestra aciertos/fallos/precisión. También funciona en hilos del canal de quiz.
+- `/perfil [miembro]`: tarjeta PNG Hanny (`events/generate_profile_card.py`, `lib/profileCard.js`) con avatar, rol y progreso de niveles (9 hexágonos), siguiente nivel, Elo/puesto/récord de duelos, racha, winrate, cumpleaños y fecha de ingreso; fallback a embed. Muestra de ejemplo en `/home/armin/Downloads/perfil-hanny-ejemplo.png`.
+- `/ayuda`: guía interactiva ephemeral con botones para Roles y quizzes, Duelos, Inmersión, Social y lista de Comandos (`commands/slash/ayuda.js`, botones `ayuda:*` en `events/interactionCreate.js`).
+
 ## KOReader
 
 Con el bot corriendo, el servidor escucha en `KOREADER_HOST:KOREADER_PORT`:

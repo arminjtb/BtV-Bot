@@ -86,6 +86,21 @@ export default {
     }
 
     if (interaction.isButton()) {
+      if (interaction.customId.startsWith("ayuda:")) {
+        const ayudaCmd = client.commands.get("ayuda");
+        if (ayudaCmd?.handleButton) {
+          try {
+            await ayudaCmd.handleButton(interaction);
+          } catch (err) {
+            console.error("Ayuda button error:", err);
+            if (!interaction.replied && !interaction.deferred) {
+              await interaction.reply({ content: "No pude actualizar la ayuda.", flags: 64 }).catch(() => {});
+            }
+          }
+        }
+        return;
+      }
+
       if (interaction.customId.startsWith("quizpromise:")) {
         try {
           await handleQuizPromiseInteraction(interaction);

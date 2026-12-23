@@ -248,3 +248,53 @@ test("next quiz: elige el siguiente deck según el rol Hanny y prioriza promesa 
   // Con promesa pendiente le toca btv1 aunque tenga el rol de acceso ハニー.
   assert.equal(nextDeckForMember(makeMember("1380328037840715797"), true), "btv1");
 });
+
+test("quiz nativo: significado de la pregunta y modo práctica sin roles ni Elo", async () => {
+  assert.equal(quizBank.questionMeaning({ comment: "  to think / to consider  " }), "to think / to consider");
+  assert.equal(quizBank.questionMeaning({ comment: "" }), "");
+  assert.equal(quizBank.questionMeaning({ comment: "a".repeat(300) }, 40).length, 40);
+
+  nativeQuiz.resetNativeQuizSessions();
+  const questionMessage = { id: "m1", async edit() { return this; }, async delete() {} };
+  const sent = [];
+  const channel = { id: "chan-practice-test", guild: { id: "g1" }, async send(payload) { sent.push(payload); return questionMessage; } };
+  const member = { id: "u1", displayName: "Test", roles: { cache: new Map() }, user: { username: "Test", displayAvatarURL: () => null } };
+  const guild = { id: "g1", members: { fetch: async () => member }, roles: { fetch: async () => null }, channels: { fetch: async () => null } };
+  const client = { db: new FakeDb(), users: { fetch: async () => null } };
+  const started = await nativeQuiz.startPracticeQuiz({ client, userId: "u1", deckShortName: "btv1", guild, channel, questions: 3 });
+  assert.equal(started.ok, true);
+  assert.equal(started.target, 3);
+  const session = nativeQuiz.getSession("chan-practice-test");
+  assert.equal(session.type, "practice");
+  assert.equal(session.maxScore, 3);
+  assert.match(sent[0].content, /Práctica BTV1/);
+  const answer = session.current.question.answers[0];
+  await nativeQuiz.handleQuizAnswerMessage({ guild: { id: "g1" }, channel: { id: "chan-practice-test" }, author: { id: "u1", bot: false }, content: answer, async delete() {} });
+  assert.equal(session.players.get("u1").score, 1);
+  assert.equal(await nativeQuiz.stopPracticeByUser("u1"), true);
+  assert.equal(nativeQuiz.getSession("chan-practice-test"), null);
+});
+
+test("perfil: tarjeta Hanny se genera y /ayuda devuelve secciones válidas", async () => {
+  const { generateProfileCard, cleanupProfileCard } = await import("../lib/profileCard.js");
+  const path = await generateProfileCard({
+    username: "お兄ちゃん", roleName: "レッドハニー", level: 4, nextRoleName: "ブラックハニー",
+    accent: "#B8514B", rating: 1042, peak: 1060, rank: 2, totalPlayers: 12,
+    games: 24, wins: 15, losses: 7, draws: 2, streak: 3, bestStreak: 7,
+    birthdayText: "7 de julio", joinedText: "10 de mayo de 2025"
+  });
+  try {
+    assert.ok(fs.existsSync(path));
+    assert.ok(fs.statSync(path).size > 10000);
+  } finally {
+    cleanupProfileCard(path);
+  }
+  const { buildHelpPayload } = await import("../commands/slash/ayuda.js");
+  for (const section of ["main", "roles", "duelos", "inmersion", "social", "comandos"]) {
+    const payload = buildHelpPayload(section, "42");
+    assert.equal(payload.embeds.length, 1);
+    assert.ok(payload.components.length >= 1);
+    const ids = payload.components.flatMap(row => row.components.map(c => c.data.custom_id));
+    assert.ok(ids.every(id => id.startsWith("ayuda:") && id.endsWith(":42")));
+  }
+});

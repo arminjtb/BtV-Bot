@@ -1,4 +1,5 @@
 import { startVoiceTracker } from "../lib/voiceTracker.js";
+import { startUmaruAvatar } from "../lib/umaruAvatar.js";
 
 export default {
   name: "clientReady",
@@ -10,6 +11,11 @@ export default {
       startVoiceTracker(client);
     } catch (err) {
       console.warn("[logros] No pude iniciar el seguimiento de VC:", err?.message || err);
+    }
+    try {
+      startUmaruAvatar(client);
+    } catch (err) {
+      console.warn("[umaruAvatar] No pude iniciar el sistema de avatar:", err?.message || err);
     }
   }
 };

@@ -7,8 +7,11 @@ const TIER_ICON = { bronze: "🥉", silver: "🥈", gold: "🥇" };
 
 function fallbackText(payload) {
   const lines = payload.categories.map(cat => {
-    const icons = cat.tiers.map(t => (t.unlocked ? TIER_ICON[t.tier] || "🏅" : "▫️")).join("");
-    return `**${cat.category}** · ${cat.jp} (${cat.es}) — ${icons}\n${cat.progressText}`;
+    const unlocked = cat.tiers.filter(t => t.unlocked);
+    const top = unlocked.length > 0 ? unlocked[unlocked.length - 1] : null;
+    const icon = top ? (TIER_ICON[top.tier] || "🏅") : "▫️";
+    const rankText = top ? ` (${top.tier === "gold" ? "Oro" : top.tier === "silver" ? "Plata" : "Bronce"})` : " (vacío)";
+    return `**${cat.category}** · ${cat.jp} (${cat.es}) — ${icon}${rankText}\n${cat.progressText}`;
   });
   return lines.join("\n");
 }

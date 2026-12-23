@@ -298,16 +298,30 @@ def card_list(data):
 
     row_h = 152
     y = 300
+    tier_order = ["bronze", "silver", "gold"]
     for cat in cats[:8]:
         tiers = cat.get("tiers", [])
         slugs = cat.get("slug", "hanny")
-        # 3 medallitas
-        for i, t in enumerate(tiers[:3]):
-            mx = 128 + i * 112
-            paste_medal(canvas, draw, slugs, t["tier"], mx, y + 66, 44, locked=not t.get("unlocked"), rim=False)
+        # Un solo espacio por categoría: vacío o con la medalla de tu rango actual.
+        unlocked_tiers = [t["tier"] for t in tiers if t.get("unlocked") and t.get("tier") in tier_order]
+        top_tier = max(unlocked_tiers, key=lambda t: tier_order.index(t)) if unlocked_tiers else None
+        mx, my, mr = 156, y + 62, 52
+        if top_tier:
+            paste_medal(canvas, draw, slugs, top_tier, mx, my, mr - 6, locked=False, rim=False)
+            slot_label = TIER_META[top_tier]["label"].upper()
+            slot_color = MUTED
+        else:
+            # espacio vacío (medalla aún no desbloqueada)
+            draw.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=PAPER_DARK, outline=(*INK, 150), width=3)
+            draw.ellipse((mx - mr + 10, my - mr + 10, mx + mr - 10, my + mr - 10), outline=(*GOLD, 90), width=1)
+            draw_hex(draw, mx, my, 14, fill=None, outline=(*INK, 55), width=2)
+            draw_hex(draw, mx, my, 5, fill=(*INK, 40))
+            slot_label = "VACÍO"
+            slot_color = MUTED
+        spaced(draw, mx, y + 124, slot_label, sans(10, True), slot_color, spacing=2.2, anchor="mm")
         # textos
         tx = 430
-        cnt = sum(1 for t in tiers if t.get("unlocked"))
+        cnt = len(unlocked_tiers)
         spaced(draw, tx, y + 20, cat.get("category", ""), _sub_font(cat.get("category", ""), 11), MUTED, spacing=2.8)
         draw.text((tx, y + 40), cat.get("jp", ""), font=mincho(34), fill=INK)
         draw.text((tx, y + 92), cat.get("es", ""), font=serif(18, 600), fill=INK_SOFT)

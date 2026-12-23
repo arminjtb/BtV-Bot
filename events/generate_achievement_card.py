@@ -272,79 +272,99 @@ def card_single(data):
 
 
 def card_list(data):
-    cats = data.get("categories", [])
-    W, H = 1300, 1640
+    cats = data.get("categories", [])[:8]
+    W, H = 1400, 1720
     accent = hex_rgb("#C99A2E")
     accent_deep = mix(accent, INK, 0.42)
     canvas, draw = textured_canvas(W, H, accent, 44)
-    title = "Logros Hanny"
-    header(draw, W, title, "BTV · HANNY ACHIEVEMENTS", "BTV", accent, accent_deep)
+    header(draw, W, "Logros Hanny", "BTV · HANNY ACHIEVEMENTS", "BTV", accent, accent_deep)
 
-    # usuario y contador
+    # ── Cabecera de usuario ───────────────────────────────────────────────
     username = data.get("username") or "Usuario"
-    if has_jp(username):
-        uf = fit(mincho, username, 760, 40, 18)
-    else:
-        uf = fit(lambda s: serif(s, 660), username, 760, 40, 18)
+    uf = fit(mincho if has_jp(username) else (lambda s: serif(s, 660)), username, 860, 44, 18)
     draw.text((76, 162), username, font=uf, fill=INK)
-    draw_hex(draw, 84, 242, 8, fill=accent, outline=INK, width=1)
-    spaced(draw, 102, 232, "LOGROS DESBLOQUEADOS", sans(11, True), MUTED, spacing=2.6)
+    draw_hex(draw, 86, 248, 8, fill=accent, outline=INK, width=1)
+    spaced(draw, 104, 238, "LOGROS DESBLOQUEADOS", sans(11, True), MUTED, spacing=2.6)
 
     total = int(data.get("total", 24))
     count = int(data.get("unlockedCount", 0))
-    draw.text((W - 76, 158), "%d / %d" % (count, total), font=serif(58, 720), fill=INK, anchor="ra")
-    spaced(draw, W - 78, 238, "MEDALLAS", sans(11, True), MUTED, spacing=2.8, anchor="r")
-    draw.line((64, 278, W - 64, 278), fill=(*GOLD, 140), width=1)
+    draw.text((W - 76, 156), "%d / %d" % (count, total), font=serif(62, 720), fill=INK, anchor="ra")
+    spaced(draw, W - 78, 242, "MEDALLAS", sans(11, True), MUTED, spacing=2.8, anchor="r")
+    draw.line((64, 288, W - 64, 288), fill=(*GOLD, 150), width=1)
 
-    row_h = 152
-    y = 300
+    # ── Rejilla 2 × 4: una medalla (o espacio vacío) por categoría ────────
     tier_order = ["bronze", "silver", "gold"]
-    for cat in cats[:8]:
+    margin_x = 64
+    gap_x = 26
+    cell_w = (W - margin_x * 2 - gap_x) // 2
+    row_h = 326
+    top = 312
+    for idx, cat in enumerate(cats):
+        col = idx % 2
+        row = idx // 2
+        x0 = margin_x + col * (cell_w + gap_x)
+        y0 = top + row * row_h
         tiers = cat.get("tiers", [])
-        slugs = cat.get("slug", "hanny")
-        # Un solo espacio por categoría: vacío o con la medalla de tu rango actual.
+        slug = cat.get("slug", "hanny")
         unlocked_tiers = [t["tier"] for t in tiers if t.get("unlocked") and t.get("tier") in tier_order]
         top_tier = max(unlocked_tiers, key=lambda t: tier_order.index(t)) if unlocked_tiers else None
-        mx, my, mr = 156, y + 62, 52
-        if top_tier:
-            paste_medal(canvas, draw, slugs, top_tier, mx, my, mr - 6, locked=False, rim=False)
-            slot_label = TIER_META[top_tier]["label"].upper()
-            slot_color = MUTED
-        else:
-            # espacio vacío (medalla aún no desbloqueada)
-            draw.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=PAPER_DARK, outline=(*INK, 150), width=3)
-            draw.ellipse((mx - mr + 10, my - mr + 10, mx + mr - 10, my + mr - 10), outline=(*GOLD, 90), width=1)
-            draw_hex(draw, mx, my, 14, fill=None, outline=(*INK, 55), width=2)
-            draw_hex(draw, mx, my, 5, fill=(*INK, 40))
-            slot_label = "VACÍO"
-            slot_color = MUTED
-        spaced(draw, mx, y + 124, slot_label, sans(10, True), slot_color, spacing=2.2, anchor="mm")
-        # textos
-        tx = 430
         cnt = len(unlocked_tiers)
-        spaced(draw, tx, y + 20, cat.get("category", ""), _sub_font(cat.get("category", ""), 11), MUTED, spacing=2.8)
-        draw.text((tx, y + 40), cat.get("jp", ""), font=mincho(34), fill=INK)
-        draw.text((tx, y + 92), cat.get("es", ""), font=serif(18, 600), fill=INK_SOFT)
 
-        # barra de progreso al siguiente nivel / completado
+        # medalla / espacio vacío
+        mx, my, mr = x0 + 142, y0 + 132, 86
+        if top_tier:
+            meta = TIER_META[top_tier]
+            paste_medal(canvas, draw, slug, top_tier, mx, my, mr - 8, locked=False, rim=True)
+            label = meta["label"].upper()
+            pill_fill, pill_ink, pill_outline = meta["mid"], INK, INK
+        else:
+            # espacio vacío con relieve de moneda sin acuñar
+            draw.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=PAPER_DARK, outline=(*INK, 150), width=3)
+            draw.ellipse((mx - mr + 12, my - mr + 12, mx + mr - 12, my + mr - 12), outline=(*GOLD, 80), width=1)
+            draw_hex(draw, mx, my, 22, fill=None, outline=(*INK, 52), width=2)
+            draw_hex(draw, mx, my, 8, fill=(*INK, 38))
+            label = "VACÍO"
+            pill_fill, pill_ink, pill_outline = None, MUTED, (*INK, 80)
+
+        # pill del rango debajo de la medalla
+        pw, ph = 126, 28
+        px0, py0 = mx - pw // 2, y0 + 236
+        if pill_fill:
+            draw.rounded_rectangle((px0, py0, px0 + pw, py0 + ph), radius=14, fill=pill_fill, outline=pill_outline, width=2)
+            spaced(draw, mx, py0 + ph // 2, label, sans(10, True), pill_ink, spacing=2.2, anchor="mm")
+        else:
+            draw.rounded_rectangle((px0, py0, px0 + pw, py0 + ph), radius=14, outline=pill_outline, width=1)
+            spaced(draw, mx, py0 + ph // 2, label, sans(10, True), pill_ink, spacing=2.2, anchor="mm")
+
+        # textos de la categoría
+        tx = x0 + 276
+        spaced(draw, tx, y0 + 38, cat.get("category", ""), _sub_font(cat.get("category", ""), 11), MUTED, spacing=2.6)
+        draw.text((tx, y0 + 56), cat.get("jp", ""), font=mincho(37), fill=INK)
+        draw.text((tx, y0 + 106), cat.get("es", ""), font=serif(19, 600), fill=INK_SOFT)
+
+        # siguiente rango + barra de progreso
         next_t = next((t for t in tiers if not t.get("unlocked")), None)
-        bx0, bx1, by = 760, W - 130, y + 76
+        bx0, bx1, by = tx, x0 + cell_w - 14, y0 + 178
+        spaced(draw, bx0, y0 + 146, "SIGUIENTE" if next_t else "ESTADO", sans(10, True), MUTED, spacing=2.4)
+        draw.text((bx1, y0 + 144), "%d/3" % cnt, font=serif(16, 660), fill=INK, anchor="ra")
+        draw.rounded_rectangle((bx0, by, bx1, by + 12), radius=6, fill=PAPER_DARK, outline=(*INK, 70), width=1)
         if next_t:
             prog = max(0.0, min(1.0, float(next_t.get("ratio", 0))))
-            gt = cat.get("progressText") or ("Progreso: %s / %s" % (_fmt_num(cat.get("current", 0)), _fmt_num(next_t.get("threshold", 0))))
+            gt = cat.get("progressText") or "Progreso"
         else:
             prog = 1.0
             gt = "¡Completado!"
-        spaced(draw, bx0, y + 46, "SIGUIENTE" if next_t else "ESTADO", sans(10, True), MUTED, spacing=2.4)
-        draw.text((bx1, y + 46), "%d/3" % cnt, font=serif(16, 660), fill=INK, anchor="ra")
-        draw.rounded_rectangle((bx0, by, bx1, by + 12), radius=6, fill=PAPER_DARK, outline=(*INK, 70), width=1)
         fillw = int((bx1 - bx0) * prog)
         if fillw > 6:
-            draw.rounded_rectangle((bx0, by, bx0 + fillw, by + 12), radius=6, fill=accent, outline=accent_deep, width=1)
-        draw.text(((bx0 + bx1) // 2, y + 112), gt, font=serif(14, 560), fill=INK_SOFT, anchor="mm")
+            bar_color = accent if not top_tier else TIER_META[top_tier]["mid"]
+            draw.rounded_rectangle((bx0, by, bx0 + fillw, by + 12), radius=6, fill=bar_color, outline=accent_deep, width=1)
+        draw.text(((bx0 + bx1) // 2, y0 + 226), gt, font=serif(15, 560), fill=INK_SOFT, anchor="mm")
 
-        draw.line((64, y + row_h - 14, W - 64, y + row_h - 14), fill=(*GOLD, 70), width=1)
-        y += row_h
+        # separadores finos
+        draw.line((x0, y0 + row_h - 18, x0 + cell_w, y0 + row_h - 18), fill=(*GOLD, 75), width=1)
+        if col == 0:
+            draw.line((x0 + cell_w + gap_x // 2, y0 + 30, x0 + cell_w + gap_x // 2, y0 + row_h - 44),
+                      fill=(*GOLD, 60), width=1)
 
     draw.line((64, H - 88, W - 64, H - 88), fill=(*GOLD, 110), width=1)
     spaced(draw, 64, H - 70, "BTV · LOGROS", sans(11, True), MUTED, spacing=2.4)

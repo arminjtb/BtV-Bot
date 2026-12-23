@@ -2,12 +2,9 @@
 Resumen de lo nuevo y mejorado
 
 **Quiz**
-- El quiz ya vive dentro de Umaru: eliges `btv1`…`btv9` y respondes en hiragana, katakana o romaji.
-- 50 aciertos para aprobar (8s por pregunta). Límite de fallos: `btv1` 5, `btv2–btv6` 10, `btv7–btv9` 5.
-- Tras cada ronda se muestra la respuesta correcta y su significado.
-- La pregunta se reposta abajo y se borran las respuestas para que el quiz no se vaya hacia arriba.
-- `/practicar`: entrena sin roles, sin Elo y sin límite de fallos.
-- `/next quiz`: inicia automáticamente el quiz que te toca.
+- `/quiz iniciar` empieza un quiz del nivel que elijas.
+- `/next quiz` inicia automáticamente el siguiente que te toca.
+- `/practicar` entrena sin roles, sin Elo y sin límite de fallos.
 
 **Duelos**
 - De 2 a 4 jugadores en el canal de duelos. Ranked cuenta para Elo; casual no lo toca.

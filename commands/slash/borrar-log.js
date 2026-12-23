@@ -1,8 +1,9 @@
 const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
-const axios = require("axios");
+const axios = require("../../lib/http.js");
+const config = require("../../lib/config.js");
+const { findLink } = require("../../lib/userLinks.js");
 
-const API_BASE = "https://nihongotracker.app/api";
-const CLUB_ID = "6951b8e3319c4aea0d5d2b2d";
+const { API_BASE, CLUB_ID } = config;
 
 const getHeaders = (apiKey) => ({
   "X-API-Key": apiKey,
@@ -56,7 +57,7 @@ module.exports = {
   async autocomplete(interaction) {
     const focused = interaction.options.getFocused().toLowerCase();
 
-    const userDoc = await interaction.client.db.findOne({ discordId: interaction.user.id });
+    const userDoc = await findLink(interaction.client.db, interaction.user.id);
     const username = userDoc?.nihongoUsername;
 
     if (!username) return interaction.respond([]);
@@ -89,7 +90,7 @@ module.exports = {
 
     await interaction.deferReply({ flags: 64 });
 
-    const userDoc = await interaction.client.db.findOne({ discordId: interaction.user.id });
+    const userDoc = await findLink(interaction.client.db, interaction.user.id);
     if (!userDoc?.apiKey) {
       return interaction.editReply({
         content: "Necesitas vincular tu cuenta con **/link** antes de poder borrar logs."

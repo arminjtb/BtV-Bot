@@ -5,11 +5,12 @@ const {
   ButtonBuilder,
   ButtonStyle
 } = require("discord.js");
-const axios = require("axios");
+const axios = require("../../lib/http.js");
+const config = require("../../lib/config.js");
 const coImmersion = require("../../lib/coImmersion.js");
+const { findLink, setLinkedUsername } = require("../../lib/userLinks.js");
 
-const API_BASE = "https://nihongotracker.app/api";
-const CLUB_ID = "6951b8e3319c4aea0d5d2b2d";
+const { API_BASE, CLUB_ID } = config;
 
 const TYPE_MAP = {
   anime: "anime",
@@ -249,10 +250,7 @@ async function getLinkedUsername(db, userDoc, discordId) {
   const username = await findUsernameByLogId(recentDiscordLog?.logId).catch(() => null);
 
   if (username) {
-    await db.updateOne(
-      { discordId },
-      { $set: { nihongoUsername: username } }
-    );
+    await setLinkedUsername(db, discordId, username);
   }
 
   return username;
@@ -479,7 +477,7 @@ module.exports = {
     }
 
     // ================= CHECK CUENTA VINCULADA =================
-    const userDoc = await interaction.client.db.findOne({ discordId: interaction.user.id });
+    const userDoc = await findLink(interaction.client.db, interaction.user.id);
 
     if (!userDoc?.apiKey) {
       const embedNoLinkeado = new EmbedBuilder()
@@ -672,7 +670,7 @@ module.exports = {
       return interaction.reply({ content: "Solo quien creó este log puede borrarlo desde este botón.", flags: 64 });
     }
 
-    const userDoc = await interaction.client.db.findOne({ discordId: interaction.user.id });
+    const userDoc = await findLink(interaction.client.db, interaction.user.id);
     if (!userDoc?.apiKey) {
       return interaction.reply({ content: "Tu cuenta ya no está vinculada, no puedo borrar este log.", flags: 64 });
     }

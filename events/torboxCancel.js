@@ -17,7 +17,7 @@ export default {
     const job = await db.findOne({ _id: jobId, kind: "torboxJob" });
 
     if (!job || job.done) {
-      await interaction.reply({ content: "Esa descarga ya no está activa.", ephemeral: true }).catch(() => {});
+      await interaction.reply({ content: "Esa descarga ya no está activa.", flags: 64 }).catch(() => {});
       return;
     }
 
@@ -27,7 +27,7 @@ export default {
     if (!isOwner && !canManage) {
       await interaction.reply({
         content: "Solo quien la subió (o un mod) puede cancelarla.",
-        ephemeral: true
+        flags: 64
       }).catch(() => {});
       return;
     }
@@ -40,7 +40,7 @@ export default {
       console.error("[torboxCancel] Error cancelando en TorBox:", err.message);
       await interaction.followUp({
         content: `⚠️ No se pudo cancelar en TorBox: ${err.message}`,
-        ephemeral: true
+        flags: 64
       }).catch(() => {});
       return;
     }

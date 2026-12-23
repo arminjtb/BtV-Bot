@@ -1,7 +1,12 @@
 services:
   btvbot:
+    build: .
     image: elaxdev/btvbot:latest
     container_name: btvbot
     restart: unless-stopped
+    init: true
     env_file:
       - .env
+    ports:
+      # Solo necesario si usas el servidor KOReader desde fuera del contenedor.
+      - "${KOREADER_PORT:-3939}:${KOREADER_PORT:-3939}"

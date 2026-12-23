@@ -1,5 +1,6 @@
-import { SlashCommandBuilder, EmbedBuilder } from "discord.js";
+import { SlashCommandBuilder, EmbedBuilder, AttachmentBuilder } from "discord.js";
 import coImmersion from "../../lib/coImmersion.js";
+import { generateHannyCard, cleanupHannyCard } from "../../lib/hannyCards.js";
 
 const TYPE_LABELS = {
   anime: "🎌 Anime",
@@ -12,7 +13,24 @@ const TYPE_LABELS = {
   audio: "🎧 Audio"
 };
 
-const MAX_LISTED = 20;
+const MAX_LISTED = 10;
+const TYPE_NAMES = {
+  anime: "Anime",
+  manga: "Manga",
+  reading: "Lectura",
+  vn: "Novela Visual",
+  game: "Videojuego",
+  movie: "Película",
+  "tv show": "Serie",
+  audio: "Audio"
+};
+
+function plainNameList(names) {
+  const list = names.map(String);
+  if (list.length <= 1) return list[0] || "";
+  if (list.length === 2) return `${list[0]} y ${list[1]}`;
+  return `${list.slice(0, -1).join(", ")} y ${list[list.length - 1]}`;
+}
 
 function formatLine(group) {
   const label = TYPE_LABELS[group.type] ?? group.type;
@@ -69,6 +87,32 @@ export default {
           : "Últimos 21 días · mínimo 2 personas"
       });
 
+    let cardPath = null;
+    try {
+      cardPath = await generateHannyCard("immersion", {
+        total: groups.length,
+        entries: shown.map(group => {
+          const verb = coImmersion.VERB_BY_TYPE[group.type] || "inmersando en esto";
+          return {
+            typeLabel: TYPE_NAMES[group.type] ?? group.type,
+            title: group.title,
+            peopleText: `${plainNameList(group.usernames)} están ${verb}`
+          };
+        })
+      });
+    } catch (err) {
+      console.warn("[inmersion-activa] No pude generar la tarjeta:", err.message);
+      cardPath = null;
+    }
+
+    if (cardPath) {
+      const file = new AttachmentBuilder(cardPath, { name: "inmersion-activa.png" });
+      try {
+        return await interaction.editReply({ files: [file] });
+      } finally {
+        cleanupHannyCard(cardPath);
+      }
+    }
     return interaction.editReply({ embeds: [embed] });
   }
 };

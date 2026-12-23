@@ -1,9 +1,8 @@
-const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder } = require("discord.js");
-const axios = require("axios");
+const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder, AttachmentBuilder } = require("discord.js");
+const axios = require("../../lib/http.js");
+const config = require("../../lib/config.js");
 
-const API_BASE = "https://nihongotracker.app/api";
-const CLUB_ID = "6951b8e3319c4aea0d5d2b2d";
-const CLUB_URL = "https://nihongotracker.app/clubs/6951b8e3319c4aea0d5d2b2d";
+const { API_BASE, CLUB_ID, CLUB_URL } = config;
 const ITEMS_PER_PAGE = 10;
 
 const PERIOD_LABELS = {
@@ -22,6 +21,24 @@ function formatHours(minutes) {
   return `${(minutes / 60).toFixed(1)}h`;
 }
 
+// La API devuelve { user, value, rank } y el tipo de métrica en `metric` (xp por defecto).
+// Se mantiene compatibilidad con el formato viejo (totalXp/totalTime/totalLogs).
+function metricInfo(data) {
+  const metric = data?.metric || "xp";
+  return {
+    metric,
+    label: metric === "time" ? "tiempo de inmersión" : "puntos de inmersión",
+    format(value, entry) {
+      const n = Number(value ?? 0) || 0;
+      if (metric === "time") return formatHours(n);
+      return `${formatNumber(n)} XP`;
+    },
+    valueOf(entry) {
+      return entry?.value ?? entry?.totalXp ?? entry?.totalTime ?? 0;
+    }
+  };
+}
+
 async function fetchRankings(period = "month", page = 1) {
   const offset = (page - 1) * ITEMS_PER_PAGE;
   const { data } = await axios.get(`${API_BASE}/clubs/${CLUB_ID}/rankings`, {
@@ -30,7 +47,7 @@ async function fetchRankings(period = "month", page = 1) {
   return data;
 }
 
-function buildEmbed({ rankings, period, page, totalPages, totalMembers, requestingUser }) {
+function buildEmbed({ rankings, period, page, totalPages, totalMembers, requestingUser, metricInfo: info }) {
   const periodLabel = PERIOD_LABELS[period] || "This Month";
 
   const lines = rankings.map((entry) => {
@@ -38,12 +55,10 @@ function buildEmbed({ rankings, period, page, totalPages, totalMembers, requesti
     const prefix = rank <= 3 ? RANK_MEDALS[rank - 1] : `\`${rank}\``;
     const username = entry.user?.username ?? "Unknown";
     const level = entry.user?.stats?.userLevel ?? "?";
-    const xp = formatNumber(entry.totalXp);
-    const hours = formatHours(entry.totalTime);
-    const logs = formatNumber(entry.totalLogs);
+    const points = info.format(info.valueOf(entry), entry);
 
     return `${prefix}  **${username}**  ·  Lv. ${level}\n` +
-           `\u200b \u200b \u200b \u200b${xp} XP  ·  ${hours}  ·  ${logs} logs`;
+           `\u200b \u200b \u200b \u200b${points}  ·  ${info.label}`;
   });
 
   return new EmbedBuilder()
@@ -97,7 +112,7 @@ async function sendRanking(interaction, period, page) {
     data = await fetchRankings(period, page);
   } catch (err) {
     console.error("Rankings fetch error:", err.response?.status, err.response?.data);
-    return interaction.editReply({ content: "Failed to fetch rankings.", ephemeral: true });
+    return interaction.editReply({ content: "Failed to fetch rankings." });
   }
 
   const rankings = data.rankings ?? [];
@@ -105,9 +120,45 @@ async function sendRanking(interaction, period, page) {
   const totalPages = Math.max(1, Math.ceil(total / ITEMS_PER_PAGE));
   const safePage = Math.min(page, totalPages);
 
+  const info = metricInfo(data);
+  const components = buildComponents(period, safePage, totalPages);
+  const fallbackEmbed = buildEmbed({ rankings, period, page: safePage, totalPages, totalMembers: total, requestingUser: interaction.user, metricInfo: info });
+
+  let cardApi = null;
+  let cardPath = null;
+  if (rankings.length > 0) {
+    try {
+      cardApi = await import("../../lib/hannyCards.js");
+      cardPath = await cardApi.generateHannyCard("club_ranking", {
+        periodLabel: PERIOD_LABELS[period] || "This Month",
+        page: safePage,
+        totalPages,
+        totalMembers: total,
+        entries: rankings.map((entry, index) => ({
+          rank: entry.rank ?? ((safePage - 1) * ITEMS_PER_PAGE + index + 1),
+          name: entry.user?.username ?? "Unknown",
+          level: entry.user?.stats?.userLevel ?? "?",
+          xp: info.format(info.valueOf(entry), entry),
+          detail: info.label
+        }))
+      });
+    } catch (err) {
+      console.warn("[ranking] No pude generar la tarjeta:", err.message);
+      cardPath = null;
+    }
+  }
+
+  if (cardPath) {
+    const file = new AttachmentBuilder(cardPath, { name: "club-ranking.png" });
+    try {
+      return await interaction.editReply({ files: [file], attachments: [], components });
+    } finally {
+      cardApi?.cleanupHannyCard(cardPath);
+    }
+  }
   return interaction.editReply({
-    embeds: [buildEmbed({ rankings, period, page: safePage, totalPages, totalMembers: total, requestingUser: interaction.user })],
-    components: buildComponents(period, safePage, totalPages)
+    embeds: [fallbackEmbed],
+    components
   });
 }
 

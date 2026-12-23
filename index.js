@@ -4,6 +4,10 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { MongoClient } from "mongodb";
+import featureToggles from "./lib/featureToggles.js";
+import ntToggle from "./lib/nihongoTrackerToggle.js";
+import userLinks from "./lib/userLinks.js";
+import { ensureIndexes } from "./lib/indexes.js";
 
 dotenv.config();
 
@@ -16,11 +20,13 @@ const client = new Client({
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.DirectMessages,
     GatewayIntentBits.MessageContent,
-    GatewayIntentBits.GuildMembers
+    GatewayIntentBits.GuildMembers,
+    GatewayIntentBits.GuildMessageReactions
   ],
-  partials: [Partials.Channel]
+  partials: [Partials.Channel, Partials.Message, Partials.Reaction, Partials.User]
 });
 
+client.setMaxListeners(25);
 client.commands = new Collection();
 client.prefixCommands = new Collection();
 client.pendingLinks = new Map();
@@ -32,6 +38,22 @@ const db = mongoClient.db("nihongotracker");
 client.db = db.collection("btv");
 
 console.log("Mongo connected");
+
+const migratedLinks = await userLinks.migrateLegacyLinks(client.db);
+if (migratedLinks > 0) {
+  console.log(`[userLinks] Migrados ${migratedLinks} vínculo(s) legacy al esquema canónico`);
+}
+
+const indexResult = await ensureIndexes(client.db);
+console.log(`[indexes] ${indexResult.created} índice(s) listos${indexResult.failed ? `, ${indexResult.failed} con error` : ""}`);
+
+await featureToggles.load(client.db);
+client.featureToggles = featureToggles;
+console.log("[featureToggles] logs=%s personajes=%s", featureToggles.isEnabled("logs"), featureToggles.isEnabled("personajes"));
+
+await ntToggle.load(client.db);
+client.ntToggle = ntToggle;
+console.log("[ntToggle] NihongoTracker=%s", ntToggle.isEnabled() ? "ON" : "OFF");
 
 const slashPath = path.join(__dirname, "commands", "slash");
 if (fs.existsSync(slashPath)) {
@@ -56,14 +78,17 @@ for (const file of eventFiles) {
 
   if (!eventData?.name || !eventData?.execute) continue;
 
+  // Envolvemos todos los listeners para que un error no manejado en uno no tumbe el proceso.
+  const runEvent = (...args) => {
+    Promise.resolve()
+      .then(() => eventData.execute(...args, client))
+      .catch(err => console.error(`[event:${eventData.name}] Error no manejado:`, err));
+  };
+
   if (eventData.once) {
-    client.once(eventData.name, (...args) =>
-      eventData.execute(...args, client)
-    );
+    client.once(eventData.name, runEvent);
   } else {
-    client.on(eventData.name, (...args) =>
-      eventData.execute(...args, client)
-    );
+    client.on(eventData.name, runEvent);
   }
 
   console.log("Loaded event:", eventData.name);
@@ -73,4 +98,4 @@ client.on("clientReady", () => {
   console.log(`Logged in as ${client.user.tag}`);
 });
 
-client.login(process.env.BOT_TOKEN);
+await client.login(process.env.BOT_TOKEN);

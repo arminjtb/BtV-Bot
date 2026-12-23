@@ -1,0 +1,3 @@
+Shippori Mincho (ShipporiMincho-Bold.ttf) and Playfair Display (PlayfairDisplay-Variable.ttf)
+Source: https://github.com/google/fonts (ofl/shipporimincho, ofl/playfairdisplay)
+Licensed under the SIL Open Font License, Version 1.1.

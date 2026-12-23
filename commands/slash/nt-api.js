@@ -1,5 +1,6 @@
 import { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder } from "discord.js";
 import ntToggle from "../../lib/nihongoTrackerToggle.js";
+import { isBotAdmin } from "../../lib/adminAuth.js";
 
 function buildEmbed(enabled, changed) {
   return new EmbedBuilder()
@@ -11,7 +12,8 @@ function buildEmbed(enabled, changed) {
         ? "Los comandos y procesos que usan la API están funcionando."
         : "Los comandos que usan la API están bloqueados y el espejo de logs del club está en pausa.\n" +
           "Bloqueados: " + [...ntToggle.API_COMMANDS].map(c => `\`/${c}\``).join(", ")) +
-      "\n\n*Al reiniciar el bot vuelve a quedar desactivado.*"
+      "\n\n*El estado se guarda y se recuerda al reiniciar.*\n" +
+      "*Para apagar solo los logs o los personajes (y que se recuerde), usa `/eventos`.*"
     );
 }
 
@@ -31,21 +33,16 @@ export default {
     ),
 
   async execute(interaction) {
-    const ownerId = process.env.OWNER_ID;
-    const allowed = ownerId
-      ? interaction.user.id === ownerId
-      : interaction.inGuild() && interaction.memberPermissions?.has(PermissionFlagsBits.Administrator);
-
-    if (!allowed) {
+    if (!isBotAdmin(interaction)) {
       return interaction.reply({ content: "No tienes permiso para usar este comando.", flags: 64 });
     }
 
     const action = interaction.options.getString("accion");
     const before = ntToggle.isEnabled();
 
-    if (action === "on") ntToggle.setEnabled(true);
-    else if (action === "off") ntToggle.setEnabled(false);
-    else if (!action) ntToggle.toggle();
+    if (action === "on") await ntToggle.setEnabledPersisted(true, { updatedBy: interaction.user.id });
+    else if (action === "off") await ntToggle.setEnabledPersisted(false, { updatedBy: interaction.user.id });
+    else if (!action) await ntToggle.setEnabledPersisted(!before, { updatedBy: interaction.user.id });
 
     const after = ntToggle.isEnabled();
     console.log(`[nt-api] ${interaction.user.tag}: ${before ? "ON" : "OFF"} -> ${after ? "ON" : "OFF"}`);

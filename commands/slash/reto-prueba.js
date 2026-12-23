@@ -1,11 +1,12 @@
 import { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } from "discord.js";
 import characters from "../../lib/characters.js";
 import ntToggle from "../../lib/nihongoTrackerToggle.js";
+import config from "../../lib/config.js";
 
 // Canal fijo de pruebas — este comando NUNCA postea en el canal real de anuncios
 // (events/characterEvent.js usa otro ANNOUNCE_CHANNEL_ID, y este evento de prueba usa
 // kind:"testCharacterEvent" así que el poll real ni lo ve).
-const TEST_CHANNEL_ID = "1476707434780164177";
+const TEST_CHANNEL_ID = config.CHANNELS.testEvent;
 
 const POLL_MS = 20 * 1000; // más rápido que el poll real (60s) para no esperar tanto probando
 const TEST_DURATION_MS = 3 * 60 * 60 * 1000; // 3h tope, por si se olvida detenerlo
@@ -161,7 +162,7 @@ export default {
 
   async execute(interaction) {
     if (!interaction.inGuild() || !interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-      return interaction.reply({ content: "Este comando es solo para administradores.", ephemeral: true });
+      return interaction.reply({ content: "Este comando es solo para administradores.", flags: 64 });
     }
 
     const sub = interaction.options.getSubcommand();
@@ -170,14 +171,14 @@ export default {
     if (sub === "detener") {
       const state = stopRunning(client);
       if (!state) {
-        return interaction.reply({ content: "No hay ningún evento de prueba corriendo.", ephemeral: true });
+        return interaction.reply({ content: "No hay ningún evento de prueba corriendo.", flags: 64 });
       }
       await postToTestChannel(client, { content: `🧪 Evento de prueba de **${state.event.characterName}** detenido manualmente.` });
-      return interaction.reply({ content: "Evento de prueba detenido.", ephemeral: true });
+      return interaction.reply({ content: "Evento de prueba detenido.", flags: 64 });
     }
 
     if (sub === "refrescar-obras") {
-      await interaction.deferReply({ ephemeral: true });
+      await interaction.deferReply({ flags: 64 });
       const db = client.db;
       if (!db) return interaction.editReply("La base de datos no está lista todavía, intenta en un momento.");
       const count = await characters.refreshEligibleWorks(db);
@@ -185,7 +186,7 @@ export default {
     }
 
     // sub === "iniciar"
-    await interaction.deferReply({ ephemeral: true });
+    await interaction.deferReply({ flags: 64 });
     stopRunning(client); // si ya había uno corriendo, lo reemplaza
 
     const db = client.db;

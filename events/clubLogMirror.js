@@ -1,11 +1,12 @@
-import axios from "axios";
+import axios from "../lib/http.js";
+import config from "../lib/config.js";
 import { EmbedBuilder } from "discord.js";
 import coImmersion from "../lib/coImmersion.js";
 import ntToggle from "../lib/nihongoTrackerToggle.js";
+import featureToggles from "../lib/featureToggles.js";
 
-const API_BASE = "https://nihongotracker.app/api";
-const CLUB_ID = "6951b8e3319c4aea0d5d2b2d";
-const TARGET_CHANNEL_ID = "1499984174763741355";
+const { API_BASE, CLUB_ID } = config;
+const TARGET_CHANNEL_ID = config.CHANNELS.clubLogMirror;
 const POLL_MS = 60 * 1000;
 const STATE_ID = "club-log-mirror:state";
 const ACTIVITY_LIMIT = 50;
@@ -228,6 +229,7 @@ async function updateSeenState(db, state, processedIds) {
 
 async function mirrorClubLogs(client) {
   if (!ntToggle.isEnabled()) return; // NihongoTracker desactivado: sin polling
+  if (!featureToggles.isEnabled("logs")) return; // Toggle independiente de /eventos
   const db = client.db;
   if (!db) return;
 
@@ -250,10 +252,18 @@ async function mirrorClubLogs(client) {
   }
 
   const processedIds = [];
+  // Logs anteriores a la última reactivación de /eventos logs: se marcan como vistos sin
+  // publicarlos, para no inundar el canal con el backlog acumulado durante la pausa.
+  const skipBefore = featureToggles.getLogsSkipBefore();
 
   for (const log of logs) {
     const logId = String(log._id);
     if (stateSeenIds.has(logId)) continue;
+
+    if (skipBefore && log.createdAt && new Date(log.createdAt) <= skipBefore) {
+      processedIds.push(logId);
+      continue;
+    }
 
     if (await isDiscordCreatedLog(db, logId)) {
       processedIds.push(logId);

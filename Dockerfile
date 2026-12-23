@@ -1,15 +1,17 @@
-FROM node:22-alpine
+FROM node:22.24.0-alpine
 
 WORKDIR /app
 
-RUN apk add --no-cache python3 py3-pip py3-pillow
+# Python + Pillow para generate_quiz_image.py; tzdata para zonas horarias.
+RUN apk add --no-cache python3 py3-pillow tzdata
 
 COPY package*.json ./
-
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev && npm cache clean --force
 
 COPY . .
+RUN chmod +x /app/start.sh && chown -R node:node /app
 
-RUN chmod +x /app/start.sh
+USER node
+EXPOSE 3939
 
 CMD ["/app/start.sh"]

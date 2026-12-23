@@ -1,4 +1,5 @@
 import ntToggle from "../lib/nihongoTrackerToggle.js";
+import { handleQuizPromiseInteraction } from "../lib/quizPromiseFlow.js";
 
 export default {
   name: "interactionCreate",
@@ -85,10 +86,44 @@ export default {
     }
 
     if (interaction.isButton()) {
+      if (interaction.customId.startsWith("quizpromise:")) {
+        try {
+          await handleQuizPromiseInteraction(interaction);
+        } catch (err) {
+          console.error("Quiz promise button error:", err);
+          if (!interaction.replied && !interaction.deferred) {
+            await interaction.reply({ content: "No pude procesar la promesa.", flags: 64 }).catch(() => {});
+          }
+        }
+        return;
+      }
+
+      if (interaction.customId.startsWith("duelo:")) {
+        const duelCmd = interaction.client.commands.get("duelo");
+        if (duelCmd?.handleButton) {
+          try {
+            await duelCmd.handleButton(interaction);
+          } catch (err) {
+            console.error("Duel button error:", err);
+            if (!interaction.replied && !interaction.deferred) {
+              await interaction.reply({ content: "No pude procesar el duelo.", flags: 64 }).catch(() => {});
+            }
+          }
+        }
+        return;
+      }
+
       if (interaction.customId === "voting_refresh") {
         const votingCmd = interaction.client.commands.get("voting");
         if (votingCmd?.handleRefresh) {
-          await votingCmd.handleRefresh(interaction);
+          try {
+            await votingCmd.handleRefresh(interaction);
+          } catch (err) {
+            console.error("Voting refresh button error:", err);
+            if (!interaction.replied && !interaction.deferred) {
+              await interaction.reply({ content: "No pude actualizar las votaciones.", flags: 64 }).catch(() => {});
+            }
+          }
         }
         return;
       }
@@ -119,11 +154,13 @@ export default {
         await command.execute(interaction);
       } catch (err) {
         console.error("Slash command error:", err);
-        if (!interaction.replied) {
-          await interaction.reply({
-            content: "Error executing command.",
-            flags: 64
-          });
+        const payload = { content: "Error executing command.", flags: 64 };
+        if (!interaction.replied && !interaction.deferred) {
+          await interaction.reply(payload).catch(() => {});
+        } else if (interaction.deferred && !interaction.replied) {
+          await interaction.editReply({ content: payload.content }).catch(() => {});
+        } else {
+          await interaction.followUp(payload).catch(() => {});
         }
       }
     }

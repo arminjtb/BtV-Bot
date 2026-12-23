@@ -1,0 +1,83 @@
+[
+  {
+    "id": "new_year",
+    "name": "Año Nuevo",
+    "date": "01-01"
+  },
+  {
+    "id": "valentine",
+    "name": "San Valentín",
+    "date": "02-14"
+  },
+  {
+    "id": "womens_day",
+    "name": "Día de la Mujer",
+    "date": "03-08"
+  },
+  {
+    "id": "book_day",
+    "name": "Día del Libro",
+    "date": "04-23"
+  },
+  {
+    "id": "labor_day",
+    "name": "Día del Trabajo",
+    "date": "05-01"
+  },
+  {
+    "id": "friendship_day",
+    "name": "Día de la Amistad",
+    "date": "07-30"
+  },
+  {
+    "id": "halloween",
+    "name": "Halloween",
+    "date": "10-31"
+  },
+  {
+    "id": "christmas",
+    "name": "Navidad",
+    "date": "12-25"
+  },
+  {
+    "id": "omisoka",
+    "name": "Ōmisoka (Nochevieja)",
+    "date": "12-31"
+  },
+  {
+    "id": "setsubun",
+    "name": "Setsubun",
+    "date": "02-03"
+  },
+  {
+    "id": "hina_matsuri",
+    "name": "Hina Matsuri",
+    "date": "03-03"
+  },
+  {
+    "id": "golden_week",
+    "name": "Golden Week",
+    "start": "04-29",
+    "end": "05-05"
+  },
+  {
+    "id": "tanabata",
+    "name": "Tanabata",
+    "date": "07-07"
+  },
+  {
+    "id": "obon",
+    "name": "Obon",
+    "date": "08-15"
+  },
+  {
+    "id": "shichi_go_san",
+    "name": "Shichi-Go-San",
+    "date": "11-15"
+  },
+  {
+    "id": "culture_day",
+    "name": "Día de la Cultura",
+    "date": "11-03"
+  }
+]

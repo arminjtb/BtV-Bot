@@ -2,8 +2,11 @@ import {
   SlashCommandBuilder,
   EmbedBuilder,
   ActionRowBuilder,
-  StringSelectMenuBuilder
+  StringSelectMenuBuilder,
+  AttachmentBuilder
 } from "discord.js";
+import config from "../../lib/config.js";
+import { generateHannyCard, cleanupHannyCard } from "../../lib/hannyCards.js";
 
 const PER_PAGE = 10;
 
@@ -62,10 +65,39 @@ async function send(interaction, targetUser, page) {
   const totalPages = Math.max(1, Math.ceil(characterList.length / PER_PAGE));
   const safePage = Math.min(page, totalPages);
 
-  return interaction.editReply({
-    embeds: [buildEmbed(targetUser, characterList, safePage, totalPages)],
-    components: buildComponents(safePage, totalPages, targetUser.id)
-  });
+  const components = buildComponents(safePage, totalPages, targetUser.id);
+  const fallbackEmbed = buildEmbed(targetUser, characterList, safePage, totalPages);
+  if (characterList.length === 0) {
+    return interaction.editReply({ embeds: [fallbackEmbed], components });
+  }
+
+  const pageItems = characterList.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+  const isOwner = String(targetUser.id) === String(config.UMARU.ownerId);
+  const ownerName = isOwner ? "お兄ちゃん" : (targetUser.globalName || targetUser.username || "Miembro");
+
+  let cardPath = null;
+  try {
+    cardPath = await generateHannyCard("characters", {
+      ownerName,
+      page: safePage,
+      totalPages,
+      total: characterList.length,
+      entries: pageItems.map(c => ({ name: c.name, workTitle: c.workTitle, role: c.role }))
+    });
+  } catch (err) {
+    console.warn("[mis-personajes] No pude generar la tarjeta:", err.message);
+    cardPath = null;
+  }
+
+  if (cardPath) {
+    const file = new AttachmentBuilder(cardPath, { name: "personajes.png" });
+    try {
+      return await interaction.editReply({ files: [file], attachments: [], components });
+    } finally {
+      cleanupHannyCard(cardPath);
+    }
+  }
+  return interaction.editReply({ embeds: [fallbackEmbed], components });
 }
 
 export default {

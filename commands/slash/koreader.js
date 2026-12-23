@@ -48,7 +48,7 @@ export default {
     if (sub === "conectar" && userLink) {
       return interaction.reply({
         content: buildInstructions(userLink.token),
-        ephemeral: true,
+        flags: 64,
       });
     }
 
@@ -82,7 +82,7 @@ export default {
 
     return interaction.reply({
       content: buildInstructions(token),
-      ephemeral: true,
+      flags: 64,
     });
   },
 };

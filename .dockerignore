@@ -1,8 +1,14 @@
 node_modules
 .env
-.env.template
+.env.*
+!.env.template
 .git
 .gitignore
 Dockerfile
 docker-compose.yml
 .dockerignore
+test
+output
+nt-api-cambios
+nt-api-cambios.zip
+*.log

@@ -51,3 +51,35 @@ export function cleanupTempImage(filePath) {
         fs.unlinkSync(filePath);
     }
 }
+export async function generateNoQuizImage(data) {
+    const { avatarUrl, roleName, username } = data;
+    const scriptPath = path.join(__dirname, 'generate_quiz_image.py');
+    const bgPath = path.join(ROOT_DIR, 'images', 'no_quiz.png');
+    const outPath = path.join(__dirname, `temp_noquiz_${Date.now()}.png`);
+
+    if (!fs.existsSync(bgPath)) {
+        console.error(`❌ Error: No se encontró el fondo en ${bgPath}`);
+        return null;
+    }
+
+    const args = [
+        scriptPath,
+        bgPath,
+        avatarUrl || 'none',
+        roleName,
+        'false',
+        '0',
+        '0',
+        username,
+        outPath,
+        'noquiz'
+    ];
+    const pythonCmd = process.platform === 'win32' ? 'python' : 'python3';
+    try {
+        await execFileAsync(pythonCmd, args);
+        return outPath;
+    } catch (err) {
+        console.error('💥 Error en el script de Python (no quiz):', err.stderr || err.message);
+        return null;
+    }
+}

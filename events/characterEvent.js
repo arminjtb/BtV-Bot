@@ -1,9 +1,11 @@
 import { EmbedBuilder } from "discord.js";
 import characters from "../lib/characters.js";
 import ntToggle from "../lib/nihongoTrackerToggle.js";
+import featureToggles from "../lib/featureToggles.js";
+import config from "../lib/config.js";
 
 const POLL_MS = 60 * 1000;
-const ANNOUNCE_CHANNEL_ID = "1364570564320296971";
+const ANNOUNCE_CHANNEL_ID = config.CHANNELS.characterAnnounce;
 
 const ROLE_LABELS = {
   main: "⭐ Personaje principal",
@@ -79,12 +81,16 @@ async function tick(client) {
   const db = client.db;
   if (!db) return;
 
+  // /eventos personajes off: se congela todo (no expira, no revisa progreso, no sortea).
+  // Al reactivarlo, /eventos extiende el deadline del evento activo por el tiempo pausado.
+  if (!featureToggles.isEnabled("personajes")) return;
+
   const active = await characters.getActiveEvent(db);
 
   if (active) {
     if (new Date() >= new Date(active.deadline)) {
-      await characters.expireEvent(db, active);
-      await announceResult(client, active, buildExpiredEmbed(active));
+      const expired = await characters.expireEvent(db, active);
+      if (expired) await announceResult(client, active, buildExpiredEmbed(active));
       return;
     }
 
@@ -93,8 +99,8 @@ async function tick(client) {
 
     const winner = await characters.checkEventProgress(db, active);
     if (winner) {
-      await characters.completeEvent(db, active, winner);
-      await announceResult(client, active, buildWinnerEmbed(active, winner));
+      const completed = await characters.completeEvent(db, active, winner);
+      if (completed) await announceResult(client, active, buildWinnerEmbed(active, winner));
     }
     return;
   }

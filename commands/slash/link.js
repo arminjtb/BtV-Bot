@@ -1,4 +1,8 @@
 import { SlashCommandBuilder, EmbedBuilder, AttachmentBuilder } from "discord.js";
+import { fileURLToPath } from "url";
+
+const PASO1_PATH = fileURLToPath(new URL("../../Paso 1.png", import.meta.url));
+const PASO2_PATH = fileURLToPath(new URL("../../Paso 2.png", import.meta.url));
 
 export default {
   data: new SlashCommandBuilder()
@@ -13,8 +17,8 @@ export default {
       expiresAt: Date.now() + 10 * 60 * 1000
     });
 
-    const paso1 = new AttachmentBuilder("paso 1.png", { name: "paso1.png" });
-    const paso2 = new AttachmentBuilder("paso 2.png", { name: "paso2.png" });
+    const paso1 = new AttachmentBuilder(PASO1_PATH, { name: "paso1.png" });
+    const paso2 = new AttachmentBuilder(PASO2_PATH, { name: "paso2.png" });
 
     const embedInstrucciones1 = new EmbedBuilder()
       .setColor(0x5865F2)

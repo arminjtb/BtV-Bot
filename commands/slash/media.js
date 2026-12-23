@@ -1,8 +1,8 @@
 import { SlashCommandBuilder, EmbedBuilder } from "discord.js";
-import axios from "axios";
+import axios from "../../lib/http.js";
+import config from "../../lib/config.js";
 
-const API_BASE = "https://nihongotracker.app/api";
-const CLUB_ID = "6951b8e3319c4aea0d5d2b2d";
+const { API_BASE, CLUB_ID } = config;
 
 // Mismos choices/mapeo que /log, para que "tipo" signifique lo mismo en los dos comandos.
 const TYPE_MAP = {

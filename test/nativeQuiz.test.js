@@ -1,0 +1,250 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import quizBank from "../lib/quizBank.js";
+import nativeQuiz from "../lib/nativeQuiz.js";
+import duel from "../lib/duel.js";
+import { generateQuestionCard, cleanupQuestionCard } from "../lib/questionCard.js";
+import { LEVEL_CONFIG } from "../lib/quizLevels.js";
+
+class FakeDb {
+  constructor() { this.docs = new Map(); }
+  clone(v) { return v == null ? v : structuredClone(v); }
+  matches(doc, filter) {
+    return Object.entries(filter).every(([key, expected]) => {
+      const actual = doc[key];
+      if (expected && typeof expected === "object" && !Array.isArray(expected) && !(expected instanceof Date)) {
+        if ("$in" in expected) {
+          if (Array.isArray(actual)) return actual.some(v => expected.$in.map(String).includes(String(v)));
+          return expected.$in.map(String).includes(String(actual));
+        }
+        if ("$gt" in expected) return new Date(actual).getTime() > new Date(expected.$gt).getTime();
+        if ("$lte" in expected) return new Date(actual).getTime() <= new Date(expected.$lte).getTime();
+        if ("$ne" in expected) return actual !== expected.$ne;
+        return true;
+      }
+      if (Array.isArray(actual) && Array.isArray(expected)) {
+        return actual.length === expected.length && actual.every((v, i) => String(v) === String(expected[i]));
+      }
+      if (Array.isArray(actual) && !Array.isArray(expected)) return actual.map(String).includes(String(expected));
+      return actual === expected || (actual != null && expected != null && String(actual) === String(expected) && typeof actual !== "object");
+    });
+  }
+  async findOne(filter) {
+    for (const doc of this.docs.values()) if (this.matches(doc, filter)) return this.clone(doc);
+    return null;
+  }
+  async insertOne(doc) {
+    if (this.docs.has(doc._id)) throw Object.assign(new Error("dup"), { code: 11000 });
+    this.docs.set(doc._id, this.clone(doc));
+    return { insertedId: doc._id };
+  }
+  async updateOne(filter, update, options = {}) {
+    let doc = null;
+    for (const candidate of this.docs.values()) {
+      if (this.matches(candidate, filter)) { doc = candidate; break; }
+    }
+    if (!doc) {
+      if (!options.upsert || !filter._id) return { matchedCount: 0, modifiedCount: 0, upsertedCount: 0 };
+      doc = { _id: filter._id, ...this.clone(update.$setOnInsert || {}) };
+      this.docs.set(doc._id, doc);
+      Object.assign(doc, this.clone(update.$set || {}));
+      return { matchedCount: 0, modifiedCount: 0, upsertedCount: 1 };
+    }
+    Object.assign(doc, this.clone(update.$set || {}));
+    return { matchedCount: 1, modifiedCount: 1, upsertedCount: 0 };
+  }
+  async findOneAndUpdate(filter, update, options = {}) {
+    let doc = null;
+    for (const candidate of this.docs.values()) {
+      if (this.matches(candidate, filter)) { doc = candidate; break; }
+    }
+    if (!doc) return null;
+    const before = this.clone(doc);
+    Object.assign(doc, this.clone(update.$set || {}));
+    for (const [k, v] of Object.entries(update.$inc || {})) doc[k] = (Number(doc[k]) || 0) + v;
+    for (const [k, v] of Object.entries(update.$addToSet || {})) {
+      if (!Array.isArray(doc[k])) doc[k] = [];
+      const values = v && typeof v === "object" && Array.isArray(v.$each) ? v.$each : [v];
+      for (const value of values) {
+        if (!doc[k].map(String).includes(String(value))) doc[k].push(value);
+      }
+    }
+    return options.returnDocument === "before" ? before : this.clone(doc);
+  }
+  find(filter) {
+    let docs = [...this.docs.values()].filter(d => this.matches(d, filter)).map(d => this.clone(d));
+    const cursor = {
+      sort(spec) {
+        const entries = Object.entries(spec);
+        docs.sort((a, b) => {
+          for (const [key, dir] of entries) {
+            if (a[key] < b[key]) return -1 * dir;
+            if (a[key] > b[key]) return 1 * dir;
+          }
+          return 0;
+        });
+        return cursor;
+      },
+      limit(n) { docs = docs.slice(0, n); return cursor; },
+      async toArray() { return docs; }
+    };
+    return cursor;
+  }
+}
+
+test("quiz nativo: carga los 9 decks CSV y acepta hiragana, katakana y romaji", () => {
+  for (let level = 1; level <= 9; level += 1) {
+    const size = quizBank.getDeckSize(`btv${level}`);
+    assert.ok(size > 100, `btv${level} tiene ${size} preguntas`);
+  }
+  const question = { normalizedAnswers: ["おもう"] };
+  assert.equal(quizBank.isCorrectAnswer(question, "おもう"), true);
+  assert.equal(quizBank.isCorrectAnswer(question, "オモウ"), true);
+  assert.equal(quizBank.isCorrectAnswer(question, "omou"), true);
+  assert.equal(quizBank.isCorrectAnswer(question, "OMOU"), true);
+  assert.equal(quizBank.isCorrectAnswer(question, "おもわない"), false);
+
+  const iu = { normalizedAnswers: ["いう", "ゆう"] };
+  assert.equal(quizBank.isCorrectAnswer(iu, "いう"), true);
+  assert.equal(quizBank.isCorrectAnswer(iu, "ゆう"), true);
+  assert.equal(quizBank.isCorrectAnswer(iu, "iu"), true);
+  assert.equal(quizBank.isCorrectAnswer(iu, "yuu"), true);
+  assert.equal(quizBank.isCorrectAnswer(iu, "ゆー"), false);
+  assert.equal(quizBank.normalizeQuizAnswer("gakkou"), "がっこう");
+  assert.equal(quizBank.normalizeQuizAnswer("shinbun"), "しんぶん");
+});
+
+test("quiz nativo: imagen de pregunta se genera", async () => {
+  const path = await generateQuestionCard({
+    question: "胸襟を開く",
+    deckLabel: "BTV8",
+    accent: LEVEL_CONFIG.btv8 ? "#C99A2E" : "#C99A2E",
+    suddenDeath: true,
+    timeLimit: 6000
+  });
+  try {
+    assert.ok(fs.existsSync(path));
+    assert.ok(fs.statSync(path).size > 10000);
+  } finally {
+    cleanupQuestionCard(path);
+  }
+});
+
+test("quiz nativo: iniciar, responder y detener quiz individual", async () => {
+  nativeQuiz.resetNativeQuizSessions();
+  const sent = [];
+  const questionMessage = {
+    id: "m1",
+    edits: [],
+    async edit(payload) { this.edits.push(payload); return this; }
+  };
+  const channel = { id: "chan-quiz-test", guild: { id: "g1" }, async send(payload) { sent.push(payload); return questionMessage; } };
+  const member = {
+    id: "u1",
+    displayName: "Test",
+    roles: { cache: new Map() },
+    user: { username: "Test", displayAvatarURL: () => null }
+  };
+  const guild = {
+    id: "g1",
+    members: { fetch: async () => member },
+    roles: { fetch: async () => null },
+    channels: { fetch: async () => null }
+  };
+  const client = { db: new FakeDb(), users: { fetch: async () => null } };
+
+  const started = await nativeQuiz.startSoloQuiz({ client, userId: "u1", deckShortName: "btv1", guild, channel });
+  assert.equal(started.ok, true);
+  const session = nativeQuiz.getSession("chan-quiz-test");
+  assert.ok(session);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].content, /Quiz BTV1/);
+  assert.ok(sent[0].files?.length === 1);
+
+  const answer = session.current.question.answers[0];
+  const handled = await nativeQuiz.handleQuizAnswerMessage({
+    guild: { id: "g1" },
+    channel: { id: "chan-quiz-test" },
+    author: { id: "u1", bot: false },
+    content: answer
+  });
+  assert.equal(handled, true);
+  assert.equal(session.players.get("u1").score, 1);
+
+  const stopped = await nativeQuiz.stopByChannel("chan-quiz-test", "cancelado");
+  assert.equal(stopped, true);
+  assert.equal(nativeQuiz.getSession("chan-quiz-test"), null);
+});
+
+test("duelo nativo: finishNativeDuel calcula ganador, Elo y desempate de muerte súbita", async () => {
+  const db = new FakeDb();
+  const now = new Date("2026-12-22T12:00:00Z");
+  const created = await duel.createMatch(db, {
+    challengerId: "u1", opponentId: "u2", guildId: "g1", channelId: "c1",
+    deck: "btv1", mode: "ranked", now
+  });
+  await duel.acceptMatch(db, created.match.matchId, "u2", now);
+  const normal = await duel.finishNativeDuel(db, {
+    matchId: created.match.matchId,
+    scores: { u1: 25, u2: 18 },
+    now
+  });
+  assert.equal(normal.resolved, true);
+  assert.equal(normal.winnerId, "u1");
+  assert.equal(normal.loserId, "u2");
+  assert.equal(normal.elo.u1.after, 1020);
+  assert.equal(normal.elo.u2.after, 980);
+  assert.equal(normal.elo.u1.rankAfter, 1);
+
+  const db2 = new FakeDb();
+  const created2 = await duel.createMatch(db2, {
+    challengerId: "a", opponentId: "b", guildId: "g1", channelId: "c1",
+    deck: "btv1", mode: "ranked", now
+  });
+  await duel.acceptMatch(db2, created2.match.matchId, "b", now);
+  const sudden = await duel.finishNativeDuel(db2, {
+    matchId: created2.match.matchId,
+    scores: { a: 25, b: 25 },
+    winnerOverride: "b",
+    now
+  });
+  assert.equal(sudden.draw, false);
+  assert.equal(sudden.winnerId, "b");
+  assert.equal(sudden.loserId, "a");
+  assert.equal(sudden.scores.a, 25);
+  assert.equal(sudden.scores.b, 25);
+  assert.ok(sudden.elo.b.delta > 0);
+  assert.ok(sudden.elo.a.delta < 0);
+});
+
+test("quiz nativo: se puede fallar y reintentar; si luego acierta cuenta el punto", async () => {
+  nativeQuiz.resetNativeQuizSessions();
+  const questionMessage = { id: "m1", async edit() { return this; }, async delete() {} };
+  const channel = { id: "chan-retry-test", guild: { id: "g1" }, async send() { return questionMessage; } };
+  const member = { id: "u1", displayName: "Test", roles: { cache: new Map() }, user: { username: "Test", displayAvatarURL: () => null } };
+  const guild = { id: "g1", members: { fetch: async () => member }, roles: { fetch: async () => null }, channels: { fetch: async () => null } };
+  const client = { db: new FakeDb(), users: { fetch: async () => null } };
+  await nativeQuiz.startSoloQuiz({ client, userId: "u1", deckShortName: "btv1", guild, channel });
+  const session = nativeQuiz.getSession("chan-retry-test");
+  const answer = session.current.question.answers[0];
+  const makeMsg = content => ({ guild: { id: "g1" }, channel: { id: "chan-retry-test" }, author: { id: "u1", bot: false }, content, async delete() {} });
+  await nativeQuiz.handleQuizAnswerMessage(makeMsg("respuesta incorrecta"));
+  assert.equal(session.players.get("u1").score, 0);
+  assert.equal(session.players.get("u1").wrong, 0);
+  await nativeQuiz.handleQuizAnswerMessage(makeMsg(answer));
+  assert.equal(session.players.get("u1").score, 1);
+  assert.equal(session.players.get("u1").wrong, 0);
+  nativeQuiz.resetNativeQuizSessions();
+});
+
+test("next quiz: elige el siguiente deck según el rol Hanny y prioriza promesa pendiente", async () => {
+  const { nextDeckForMember } = await import("../commands/slash/next.js");
+  const makeMember = roleId => ({ roles: { cache: new Map(roleId ? [[roleId, { id: roleId }]] : []) } });
+  assert.equal(nextDeckForMember(makeMember(null), false), "btv1");
+  assert.equal(nextDeckForMember(makeMember("1380328037840715797"), false), "btv2");
+  assert.equal(nextDeckForMember(makeMember("1499962921235517530"), false), "btv5");
+  assert.equal(nextDeckForMember(makeMember("1499963714181267557"), false), null);
+  // Con promesa pendiente le toca btv1 aunque tenga el rol de acceso ハニー.
+  assert.equal(nextDeckForMember(makeMember("1380328037840715797"), true), "btv1");
+});

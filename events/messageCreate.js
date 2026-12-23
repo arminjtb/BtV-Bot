@@ -1,6 +1,8 @@
-const axios = require("axios");
+const axios = require("../lib/http.js");
+const { API_BASE } = require("../lib/config.js");
 const { EmbedBuilder } = require("discord.js");
 const ntToggle = require("../lib/nihongoTrackerToggle.js");
+const { upsertLink } = require("../lib/userLinks.js");
 
 const getHeaders = (apiKey) => ({
   "X-API-Key": apiKey,
@@ -30,10 +32,21 @@ module.exports = {
     }
 
     const apiKey = message.content.trim();
+    let keyMessageDeleted = false;
+
+    async function removeKeyMessage() {
+      if (keyMessageDeleted) return;
+      try {
+        await message.delete();
+        keyMessageDeleted = true;
+      } catch {
+        // En algunos DMs el bot no puede borrar mensajes del usuario; no es bloqueante.
+      }
+    }
 
     try {
       const createRes = await axios.post(
-        `${process.env.API_BASE}/logs`,
+        `${API_BASE}/logs`,
         {
           type: "anime",
           mediaData: {
@@ -58,33 +71,27 @@ module.exports = {
 
       const logId = createRes.data._id;
 
-      await axios.delete(`${process.env.API_BASE}/logs/${logId}`, {
+      await axios.delete(`${API_BASE}/logs/${logId}`, {
         headers: getHeaders(apiKey)
       });
 
-      if (client.db) {
-        const result = await client.db.updateOne(
-          { discordId: message.author.id },
-          {
-            $set: {
-              discordId: message.author.id,
-              apiKey,
-              linkedAt: new Date()
-            }
-          },
-          { upsert: true }
-        );
-        console.log("MONGO RESULT:", result);
-      }
+      if (!client.db) throw new Error("Base de datos no disponible");
+
+      await upsertLink(client.db, message.author.id, {
+        apiKey,
+        linkedAt: new Date()
+      });
 
       client.pendingLinks.delete(message.author.id);
+      await removeKeyMessage();
 
       const embedExito = new EmbedBuilder()
         .setColor(0x57F287)
         .setTitle("✅ ¡Cuenta vinculada!")
         .setDescription(
           `Tu cuenta de Discord ha sido vinculada exitosamente a **nihongotracker.app**.\n\n` +
-          `Ya puedes usar **/log** para registrar tu inmersión y **/ranking** para ver el ranking del club.`
+          `Ya puedes usar **/log** para registrar tu inmersión y **/ranking** para ver el ranking del club.` +
+          (keyMessageDeleted ? "\n\n🔒 Por seguridad borré tu mensaje con la API Key." : "")
         )
         .setThumbnail(message.author.displayAvatarURL({ dynamic: true }))
         .setFooter({ text: "nihongotracker.app  ·  ¡Buena suerte con tu estudio!" })
@@ -94,13 +101,15 @@ module.exports = {
 
     } catch (err) {
       console.error("LINK ERROR:", err.response?.data || err.message);
+      await removeKeyMessage();
 
       const embedError = new EmbedBuilder()
         .setColor(0xED4245)
         .setTitle("❌ Error al vincular")
         .setDescription(
           "No se pudo vincular tu cuenta. Asegúrate de que tu **API Key** sea válida.\n\n" +
-          "Si el problema persiste, genera una nueva key en [nihongotracker.app/settings](https://nihongotracker.app/settings) e intenta de nuevo con **/link**."
+          "Si el problema persiste, genera una nueva key en [nihongotracker.app/settings](https://nihongotracker.app/settings) e intenta de nuevo con **/link**." +
+          (keyMessageDeleted ? "\n\n🔒 Por seguridad borré tu mensaje con la API Key." : "")
         );
 
       return message.reply({ embeds: [embedError] });

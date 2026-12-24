@@ -1,0 +1,2801 @@
+{
+ "顔を覗く": {
+  "jisho": [
+   {
+    "slug": "顔を覗く",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "顔を覗く",
+      "reading": "かおをのぞく"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "to examine someone's expression"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)",
+       "Godan verb with 'ku' ending"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "下に": {
+  "jisho": [
+   {
+    "slug": "下に",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "下に",
+      "reading": "しもに"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "down",
+       "below",
+       "downward"
+      ],
+      "parts_of_speech": [
+       "Adverb (fukushi)"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   },
+   {
+    "slug": "下に出る",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "下に出る",
+      "reading": "したにでる"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "to behave modestly",
+       "to take a humble attitude"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)",
+       "Ichidan verb"
+      ],
+      "links": [],
+      "tags": [
+       "Idiomatic expression"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "という訳だ": {
+  "jisho": [
+   {
+    "slug": "と言う訳だ",
+    "is_common": true,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "という訳",
+      "reading": "というわけ"
+     },
+     {
+      "word": "と言う訳",
+      "reading": "というわけ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "this is why",
+       "that is the reason why",
+       "it is the case that"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)"
+      ],
+      "links": [],
+      "tags": [
+       "Usually written using kana alone"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [
+       "followed by a copula"
+      ]
+     },
+     {
+      "english_definitions": [
+       "so",
+       "thus",
+       "with that",
+       "for this reason",
+       "because of this",
+       "as such",
+       "therefore"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)",
+       "Conjunction"
+      ],
+      "links": [],
+      "tags": [
+       "Usually written using kana alone"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [
+       "oft. as ～で"
+      ]
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "命に代えても": {
+  "jisho": [
+   {
+    "slug": "命に代えても",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "命に代えて",
+      "reading": "いのちにかえて"
+     },
+     {
+      "word": "命にかえて",
+      "reading": "いのちにかえて"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "with one's life (protect, etc.)",
+       "at the cost of one's life"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [
+       "usu. as ～も"
+      ]
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "事こそ": {
+  "jisho": [
+   {
+    "slug": "事こそ",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "事こそ",
+      "reading": "ことこそ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "this for sure",
+       "certainly is"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)"
+      ],
+      "links": [],
+      "tags": [
+       "Usually written using kana alone"
+      ],
+      "restrictions": [],
+      "see_also": [
+       "こそ"
+      ],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "仮面ライダー": {
+  "jisho": [
+   {
+    "slug": "仮面ライダー",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "仮面ライダー",
+      "reading": "かめんライダー"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Kamen Rider (TV series, the titular character)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name",
+       "Character"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Kamen Rider"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Kamen Rider” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Kamen_Rider?oldid=495457437"
+       },
+       {
+        "text": "Read “仮面ライダー” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/仮面ライダー?oldid=42512546"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/Kamen_Rider"
+    }
+   },
+   {
+    "slug": "51868ea4d5dda7b2c600bced",
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "仮面ライダー (スカイライダー)"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Kamen Rider (Skyrider)"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Kamen Rider (Skyrider)” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Kamen_Rider_(Skyrider)?oldid=495323672"
+       },
+       {
+        "text": "Read “仮面ライダー (スカイライダー)” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/仮面ライダー_(スカイライダー)?oldid=42663125"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": false,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/Kamen_Rider_(Skyrider)"
+    }
+   }
+  ]
+ },
+ "深い霧": {
+  "jisho": [
+   {
+    "slug": "深い霧",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "深い霧",
+      "reading": "ふかいきり"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "thick fog",
+       "dense fog"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)",
+       "Noun"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "命にかえても": {
+  "jisho": [
+   {
+    "slug": "命に代えても",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "命に代えて",
+      "reading": "いのちにかえて"
+     },
+     {
+      "word": "命にかえて",
+      "reading": "いのちにかえて"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "with one's life (protect, etc.)",
+       "at the cost of one's life"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [
+       "usu. as ～も"
+      ]
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "グリム童話": {
+  "jisho": [
+   {
+    "slug": "グリム童話",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "グリム童話",
+      "reading": "グリムどうわ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Grimm's Fairy Tales"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Grimms' Fairy Tales"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Grimms' Fairy Tales” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Grimms'_Fairy_Tales?oldid=494213863"
+       },
+       {
+        "text": "Read “グリム童話” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/グリム童話?oldid=42190899"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/Grimms'_Fairy_Tales"
+    }
+   }
+  ]
+ },
+ "就いて": {
+  "jisho": [
+   {
+    "slug": "就いて",
+    "is_common": true,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "就いて",
+      "reading": "ついて"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "about",
+       "concerning",
+       "as to",
+       "regarding"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)"
+      ],
+      "links": [],
+      "tags": [
+       "Usually written using kana alone"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   },
+   {
+    "slug": "就いては",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "就いては",
+      "reading": "ついては"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "in line with this",
+       "therefore",
+       "consequently",
+       "so",
+       "such being the case",
+       "in that regard",
+       "in this connection"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)",
+       "Conjunction"
+      ],
+      "links": [],
+      "tags": [
+       "Usually written using kana alone"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "オズの魔法使い": {
+  "jisho": [
+   {
+    "slug": "オズの魔法使い",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "オズの魔法使い",
+      "reading": "オズのまほうつかい"
+     },
+     {
+      "word": "オズの魔法使",
+      "reading": "オズのまほうつかい"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "The Wonderful Wizard of Oz (novel by L. F. Baum, 1900)",
+       "The Wizard of Oz (film, 1939)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "The Wonderful Wizard of Oz"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “The Wonderful Wizard of Oz” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/The_Wonderful_Wizard_of_Oz?oldid=495372470"
+       },
+       {
+        "text": "Read “オズの魔法使い” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/オズの魔法使い?oldid=42722781"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/The_Wonderful_Wizard_of_Oz"
+    }
+   },
+   {
+    "slug": "5186a02cd5dda7b2c608c9cf",
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "オズの魔法使い (テレビアニメ)"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "The Wonderful Wizard of Oz (1986 TV series)"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “The Wonderful Wizard of Oz (1986 TV series)” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/The_Wonderful_Wizard_of_Oz_(1986_TV_series)?oldid=494308423"
+       },
+       {
+        "text": "Read “オズの魔法使い (テレビアニメ)” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/オズの魔法使い_(テレビアニメ)?oldid=42502345"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": false,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/The_Wonderful_Wizard_of_Oz_(1986_TV_series)"
+    }
+   }
+  ]
+ },
+ "ブドウ酒": {
+  "jisho": [
+   {
+    "slug": "葡萄酒",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "ぶどう酒",
+      "reading": "ぶどうしゅ"
+     },
+     {
+      "word": "葡萄酒",
+      "reading": "ぶどうしゅ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "(grape) wine"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [
+       "ワイン"
+      ],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "幸いする": {
+  "jisho": [
+   {
+    "slug": "幸いする",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "幸いする",
+      "reading": "さいわいする"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "to prove fortunate"
+      ],
+      "parts_of_speech": [
+       "Suru verb - special class"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   },
+   {
+    "slug": "幸いする-1",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "幸いする",
+      "reading": "さいわいする"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "to have a favourable effect",
+       "to work to one's advantage"
+      ],
+      "parts_of_speech": [
+       "Suru verb - special class",
+       "Intransitive verb"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "帝劇": {
+  "jisho": [
+   {
+    "slug": "帝劇",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "帝劇",
+      "reading": "ていげき"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "The Imperial Theater"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   },
+   {
+    "slug": "帝劇-1",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "帝劇",
+      "reading": "ていげき"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Imperial Theatre (Tokyo)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Place name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "寿限無": {
+  "jisho": [
+   {
+    "slug": "寿限無",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "寿限無",
+      "reading": "じゅげむ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Jugemu (Japanese folktale)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Jugemu"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Jugemu” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Jugemu?oldid=486762339"
+       },
+       {
+        "text": "Read “寿限無” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/寿限無?oldid=42742296"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/Jugemu"
+    }
+   }
+  ]
+ },
+ "そして誰もいなくなった": {
+  "jisho": [
+   {
+    "slug": "そして誰もいなくなった",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "そして誰もいなくなった",
+      "reading": "そしてだれもいなくなった"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "And Then There Were None (1938 novel by Agatha Christie)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "And Then There Were None"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “And Then There Were None” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/And_Then_There_Were_None?oldid=495387732"
+       },
+       {
+        "text": "Read “そして誰もいなくなった” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/そして誰もいなくなった?oldid=42753048"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/And_Then_There_Were_None"
+    }
+   }
+  ]
+ },
+ "吾輩は猫である": {
+  "jisho": [
+   {
+    "slug": "吾輩は猫である-1",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "吾輩は猫である",
+      "reading": "わがはいはねこである"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "I Am a Cat (1906 novel by Natsume Soseki)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "I Am a Cat"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “I Am a Cat” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/I_Am_a_Cat?oldid=467349792"
+       },
+       {
+        "text": "Read “吾輩は猫である” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/吾輩は猫である?oldid=42484106"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/I_Am_a_Cat"
+    }
+   }
+  ]
+ },
+ "靴を磨く": {
+  "jisho": [
+   {
+    "slug": "靴を磨く",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "靴を磨く",
+      "reading": "くつをみがく"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "to polish one's shoes",
+       "to clean your shoes"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)",
+       "Godan verb with 'ku' ending"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "冷えピタ": {
+  "jisho": [
+   {
+    "slug": "冷えピタ",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "冷えピタ",
+      "reading": "ひえピタ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "cold pack (Lion brand name)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Product name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "就き": {
+  "jisho": [
+   {
+    "slug": "就き",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "就き",
+      "reading": "つき"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "concerning",
+       "per",
+       "on account of"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   },
+   {
+    "slug": "就きましては",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "就きましては",
+      "reading": "つきましては"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "in line with this",
+       "therefore",
+       "consequently",
+       "so",
+       "such being the case",
+       "in that regard",
+       "in this connection"
+      ],
+      "parts_of_speech": [
+       "Expressions (phrases, clauses, etc.)",
+       "Conjunction"
+      ],
+      "links": [],
+      "tags": [
+       "Polite (teineigo) language",
+       "Usually written using kana alone"
+      ],
+      "restrictions": [],
+      "see_also": [
+       "ついては"
+      ],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "連邦捜査局": {
+  "jisho": [
+   {
+    "slug": "連邦捜査局",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "連邦捜査局",
+      "reading": "れんぽうそうさきょく"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Federal Bureau of Investigation",
+       "FBI"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Federal Bureau of Investigation"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Federal Bureau of Investigation” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Federal_Bureau_of_Investigation?oldid=494278337"
+       },
+       {
+        "text": "Read “連邦捜査局” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/連邦捜査局?oldid=42583761"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/Federal_Bureau_of_Investigation"
+    }
+   },
+   {
+    "slug": "連邦捜査局-1",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "連邦捜査局",
+      "reading": "れんぽうそうさきょく"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Federal Bureau of Investigation (US)",
+       "FBI"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Organization name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "東急ハンズ": {
+  "jisho": [
+   {
+    "slug": "東急ハンズ",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "東急ハンズ",
+      "reading": "とうきゅうハンズ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Tokyu Hands (Japanese department store chain)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Company name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Tokyu Hands (Japanese department store chain)"
+      ],
+      "parts_of_speech": [
+       "Company"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Tokyu Hands"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Tokyu Hands” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Tokyu_Hands?oldid=473630106"
+       },
+       {
+        "text": "Read “東急ハンズ” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/東急ハンズ?oldid=42376419"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": true,
+     "dbpedia": "http://dbpedia.org/resource/Tokyu_Hands"
+    }
+   }
+  ]
+ },
+ "めぐり逢い": {
+  "jisho": [
+   {
+    "slug": "めぐり逢い",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "めぐり逢い",
+      "reading": "めぐりあい"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "An Affair To Remember (film)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   },
+   {
+    "slug": "51869becd5dda7b2c606c402",
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "めぐり逢い (1957年の映画)"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "An Affair to Remember"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “An Affair to Remember” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/An_Affair_to_Remember?oldid=490626290"
+       },
+       {
+        "text": "Read “めぐり逢い (1957年の映画)” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/めぐり逢い_(1957年の映画)?oldid=41238210"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": false,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/An_Affair_to_Remember"
+    }
+   }
+  ]
+ },
+ "鹿島アントラーズ": {
+  "jisho": [
+   {
+    "slug": "鹿島アントラーズ",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "鹿島アントラーズ",
+      "reading": "かしまアントラーズ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Kashima Antlers (Japanese pro soccer team)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Organization name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Kashima Antlers (Japanese pro soccer team)"
+      ],
+      "parts_of_speech": [
+       "Organization"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Kashima Antlers"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Kashima Antlers” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Kashima_Antlers?oldid=495012139"
+       },
+       {
+        "text": "Read “鹿島アントラーズ” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/鹿島アントラーズ?oldid=42720128"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": true,
+     "dbpedia": "http://dbpedia.org/resource/Kashima_Antlers"
+    }
+   }
+  ]
+ },
+ "紀伊國屋": {
+  "jisho": [
+   {
+    "slug": "紀伊國屋",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "紀伊國屋",
+      "reading": "きのくにや"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Kinokuniya"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Family or surname"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Kinokuniya (book store chain)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Company name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   },
+   {
+    "slug": "51868ee0d5dda7b2c600d359",
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "紀伊國屋文左衛門"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Kinokuniya Bunzaemon"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Kinokuniya Bunzaemon” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Kinokuniya_Bunzaemon?oldid=436723809"
+       },
+       {
+        "text": "Read “紀伊國屋文左衛門” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/紀伊國屋文左衛門?oldid=41717238"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": false,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/Kinokuniya_Bunzaemon"
+    }
+   }
+  ]
+ },
+ "浦和レッズ": {
+  "jisho": [
+   {
+    "slug": "浦和レッズ",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "浦和レッズ",
+      "reading": "うらわレッズ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Urawa Red Diamonds (Japanese pro soccer team) (abbr)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Organization name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "(abbr) Urawa Red Diamonds (Japanese pro soccer team)"
+      ],
+      "parts_of_speech": [
+       "Organization"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": true,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "阪神タイガース": {
+  "jisho": [
+   {
+    "slug": "阪神タイガース",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "阪神タイガース",
+      "reading": "はんしんタイガース"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Hanshin Tigers (Japanese pro baseball team)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Organization name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Hanshin Tigers (Japanese pro baseball team)"
+      ],
+      "parts_of_speech": [
+       "Organization"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Hanshin Tigers"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Hanshin Tigers” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Hanshin_Tigers?oldid=494086095"
+       },
+       {
+        "text": "Read “阪神タイガース” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/阪神タイガース?oldid=42771459"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": true,
+     "dbpedia": "http://dbpedia.org/resource/Hanshin_Tigers"
+    }
+   },
+   {
+    "slug": "5186983fd5dda7b2c60508d6",
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "阪神タイガース (小惑星)"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "29328 Hanshintigers"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “29328 Hanshintigers” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/29328_Hanshintigers?oldid=475543316"
+       },
+       {
+        "text": "Read “阪神タイガース (小惑星)” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/阪神タイガース_(小惑星)?oldid=40791915"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": false,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/29328_Hanshintigers"
+    }
+   }
+  ]
+ },
+ "労働基準監督署": {
+  "jisho": [
+   {
+    "slug": "労働基準監督署",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "労働基準監督署",
+      "reading": "ろうどうきじゅんかんとくしょ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Labour Standards Inspection Office"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Organization name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "タイタニック号": {
+  "jisho": [
+   {
+    "slug": "タイタニック号",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "タイタニック号",
+      "reading": "タイタニックごう"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Titanic"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Ship name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "純粋理性批判": {
+  "jisho": [
+   {
+    "slug": "純粋理性批判",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "純粋理性批判",
+      "reading": "じゅんすいりせいひはん"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Critique of Pure Reason (Kritik der reinen Vernunft) (Kant)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Critique of Pure Reason"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Critique of Pure Reason” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Critique_of_Pure_Reason?oldid=495384816"
+       },
+       {
+        "text": "Read “純粋理性批判” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/純粋理性批判?oldid=42521199"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/Critique_of_Pure_Reason"
+    }
+   },
+   {
+    "slug": "純粋理性批判-1",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "純粋理性批判",
+      "reading": "じゅんすいりせいひはん"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Critique of Pure Reason (Kant)",
+       "Kritik der reinen Vernunft"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "愛の勝利": {
+  "jisho": [
+   {
+    "slug": "愛の勝利",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "愛の勝利",
+      "reading": "あいのしょうり"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Amor Vincit Omnia (painting by Caravaggio)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Amor Vincit Omnia (painting by Caravaggio)"
+      ],
+      "parts_of_speech": [
+       "Product"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Amor Vincit Omnia (Caravaggio)"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Amor Vincit Omnia (Caravaggio)” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Amor_Vincit_Omnia_(Caravaggio)?oldid=485137217"
+       },
+       {
+        "text": "Read “愛の勝利” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/愛の勝利?oldid=41573241"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": true,
+     "dbpedia": "http://dbpedia.org/resource/Amor_Vincit_Omnia_(Caravaggio)"
+    }
+   },
+   {
+    "slug": "51869cfcd5dda7b2c60745c0",
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "愛の勝利 (1939年の映画)"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Dark Victory"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Dark Victory” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Dark_Victory?oldid=494571968"
+       },
+       {
+        "text": "Read “愛の勝利 (1939年の映画)” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/愛の勝利_(1939年の映画)?oldid=38549384"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": false,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/Dark_Victory"
+    }
+   }
+  ]
+ },
+ "ぼろ屋": {
+  "jisho": [
+   {
+    "slug": "襤褸家",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "ボロ家",
+      "reading": "ぼろや"
+     },
+     {
+      "word": "ボロ屋",
+      "reading": "ぼろや"
+     },
+     {
+      "word": "襤褸家",
+      "reading": "ぼろや"
+     },
+     {
+      "word": "襤褸屋",
+      "reading": "ぼろや"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "run-down house",
+       "dilapidated house",
+       "shabby old house"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "rag and scrap merchant"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Archaic"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [
+       "esp. ボロ屋 and 襤褸屋"
+      ]
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "善の研究": {
+  "jisho": [
+   {
+    "slug": "善の研究-1",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "善の研究",
+      "reading": "ぜんのけんきゅう"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "A Study of Good (1911 philosophical treatise by Kitarō Nishida)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "An Inquiry into the Good"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “An Inquiry into the Good” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/An_Inquiry_into_the_Good?oldid=492584954"
+       },
+       {
+        "text": "Read “善の研究” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/善の研究?oldid=42388007"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/An_Inquiry_into_the_Good"
+    }
+   }
+  ]
+ },
+ "ヤマト運輸": {
+  "jisho": [
+   {
+    "slug": "ヤマト運輸",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "ヤマト運輸",
+      "reading": "ヤマトうんゆ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Yamato Transport"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Company name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Yamato Transport"
+      ],
+      "parts_of_speech": [
+       "Company"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Yamato Transport"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Yamato Transport” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Yamato_Transport?oldid=465831490"
+       },
+       {
+        "text": "Read “ヤマト運輸” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/ヤマト運輸?oldid=42718776"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": true,
+     "dbpedia": "http://dbpedia.org/resource/Yamato_Transport"
+    }
+   }
+  ]
+ },
+ "モンテ・クリスト伯": {
+  "jisho": [
+   {
+    "slug": "モンテクリスト伯",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "モンテクリスト伯",
+      "reading": "モンテクリストはく"
+     },
+     {
+      "word": "モンテ・クリスト伯",
+      "reading": "モンテクリストはく"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "The Count of Monte Cristo (1844 novel by Alexandre Dumas)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   },
+   {
+    "slug": "51868fbed5dda7b2c6012a82",
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "モンテ・クリスト伯"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "The Count of Monte Cristo"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “The Count of Monte Cristo” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/The_Count_of_Monte_Cristo?oldid=495152835"
+       },
+       {
+        "text": "Read “モンテ・クリスト伯” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/モンテ・クリスト伯?oldid=42636396"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": false,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/The_Count_of_Monte_Cristo"
+    }
+   }
+  ]
+ },
+ "柏レイソル": {
+  "jisho": [
+   {
+    "slug": "柏レイソル",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "柏レイソル",
+      "reading": "かしわレイソル"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Kashiwa Reysol (Japanese pro soccer team)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Organization name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Kashiwa Reysol (Japanese pro soccer team)"
+      ],
+      "parts_of_speech": [
+       "Organization"
+      ],
+      "links": [],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Kashiwa Reysol"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Kashiwa Reysol” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Kashiwa_Reysol?oldid=495143801"
+       },
+       {
+        "text": "Read “柏レイソル” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/柏レイソル?oldid=42772843"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": true,
+     "dbpedia": "http://dbpedia.org/resource/Kashiwa_Reysol"
+    }
+   }
+  ]
+ },
+ "死せる魂": {
+  "jisho": [
+   {
+    "slug": "死せる魂",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "死せる魂",
+      "reading": "しせるたましい"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Dead Souls (novel by Gogol)",
+       "Myortvye dushi"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Work of art, literature, music, etc. name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Dead Souls"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Dead Souls” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Dead_Souls?oldid=495429002"
+       },
+       {
+        "text": "Read “死せる魂” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/死せる魂?oldid=40928284"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/Dead_Souls"
+    }
+   }
+  ]
+ },
+ "ベル研究所": {
+  "jisho": [
+   {
+    "slug": "ベル研究所",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "ベル研究所",
+      "reading": "ベルけんきゅうしょ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Bell laboratories"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Computing"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     },
+     {
+      "english_definitions": [
+       "Bell Labs"
+      ],
+      "parts_of_speech": [
+       "Wikipedia definition"
+      ],
+      "links": [
+       {
+        "text": "Read “Bell Labs” on English Wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Bell_Labs?oldid=495556303"
+       },
+       {
+        "text": "Read “ベル研究所” on Japanese Wikipedia",
+        "url": "http://ja.wikipedia.org/wiki/ベル研究所?oldid=42566505"
+       }
+      ],
+      "tags": [],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": [],
+      "sentences": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": "http://dbpedia.org/resource/Bell_Labs"
+    }
+   },
+   {
+    "slug": "ベル研究所-1",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "ベル研究所",
+      "reading": "ベルけんきゅうしょ"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Bell Laboratories",
+       "Bell Labs"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Company name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ },
+ "侍ジャパン": {
+  "jisho": [
+   {
+    "slug": "侍ジャパン",
+    "is_common": false,
+    "tags": [],
+    "jlpt": [],
+    "japanese": [
+     {
+      "word": "侍ジャパン",
+      "reading": "さむらいジャパン"
+     }
+    ],
+    "senses": [
+     {
+      "english_definitions": [
+       "Samurai Japan (national baseball team)"
+      ],
+      "parts_of_speech": [
+       "Noun"
+      ],
+      "links": [],
+      "tags": [
+       "Organization name"
+      ],
+      "restrictions": [],
+      "see_also": [],
+      "antonyms": [],
+      "source": [],
+      "info": []
+     }
+    ],
+    "attribution": {
+     "jmdict": true,
+     "jmnedict": false,
+     "dbpedia": false
+    }
+   }
+  ]
+ }
+}

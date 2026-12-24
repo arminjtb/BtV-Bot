@@ -94,10 +94,20 @@ def draw_player_chip(draw, x, y, w, h, player, accent_default):
         draw.text((x + 58, y + 9), "LÍDER", font=sans(8, True), fill=GOLD, anchor="lm")
 
 
+REVEAL_GREEN = (42, 122, 78)
+REVEAL_RED = (172, 56, 50)
+
+
 def build_question(data):
-    accent = hex_rgb(data.get("accent"), (201, 154, 46))
+    answer = str(data.get("answer") or "").strip()
+    result = str(data.get("result") or "").strip().lower()
+    revealed = bool(answer and result in ("correct", "wrong"))
+    if revealed:
+        accent = REVEAL_GREEN if result == "correct" else REVEAL_RED
+    else:
+        accent = hex_rgb(data.get("accent"), (201, 154, 46))
     canvas, draw, accent, accent_soft, accent_deep = make_canvas(accent, seed=67)
-    word = str(data.get("question") or "")
+    word = answer if revealed else str(data.get("question") or "")
     deck_label = str(data.get("deckLabel") or "BTV").upper()
     sudden = bool(data.get("suddenDeath"))
     time_limit = data.get("timeLimit")
@@ -105,17 +115,27 @@ def build_question(data):
 
     # Cabecera
     spaced(draw, 64, 38, f"BTV QUIZ · {deck_label}", sans(12, True), MUTED, spacing=3.0)
-    right = "MUERTE SÚBITA" if sudden else "LECTURA"
-    spaced(draw, W - 64, 38, right, sans(12, True), (158, 62, 62) if sudden else MUTED, spacing=3.0, anchor="r")
+    if revealed:
+        right = "RESPUESTA"
+        right_color = accent_deep
+    else:
+        right = "MUERTE SÚBITA" if sudden else "LECTURA"
+        right_color = (158, 62, 62) if sudden else MUTED
+    spaced(draw, W - 64, 38, right, sans(12, True), right_color, spacing=3.0, anchor="r")
     draw.line((64, 70, W - 64, 70), fill=(*GOLD, 150), width=1)
 
     # Palabra protagonista (centro, sin chocar con los marcadores)
     word_font = fit_word(draw, word)
     cy = 296
+    if revealed:
+        # Banda teñida de verde/rojo para que el resultado se lea de un vistazo.
+        band_fill = mix(accent, PAPER, 0.84)
+        draw.rounded_rectangle((118, 190, W - 118, 400), radius=28,
+                               fill=band_fill, outline=(*accent, 170), width=2)
     # Sombra muy suave (color mezclado con el papel, sin alpha que se vuelva oscura al convertir a RGB).
-    shadow_color = mix(INK, PAPER, 0.86)
+    shadow_color = mix(accent if revealed else INK, PAPER, 0.86)
     draw.text((W / 2 + 2, cy + 3), word, font=word_font, fill=shadow_color, anchor="mm")
-    draw.text((W / 2, cy), word, font=word_font, fill=INK, anchor="mm")
+    draw.text((W / 2, cy), word, font=word_font, fill=accent_deep if revealed else INK, anchor="mm")
 
     half = min(390, max(140, draw.textlength(word, font=word_font) / 2))
     draw.line((W / 2 - half, 448, W / 2 + half, 448), fill=(*accent, 230), width=3)
@@ -137,7 +157,10 @@ def build_question(data):
         draw_player_chip(draw, x, y, 264, 66, player, accent)
 
     # Pie / instrucción
-    if sudden:
+    if revealed:
+        footer = "¡Respuesta correcta!" if result == "correct" else "Sin respuesta correcta"
+        footer_color = accent_deep
+    elif sudden:
         footer = f"⚡ Muerte súbita · {int(time_limit / 1000) if time_limit else 8}s para responder"
         footer_color = (158, 62, 62)
     else:

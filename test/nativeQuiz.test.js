@@ -131,6 +131,33 @@ test("quiz nativo: imagen de pregunta se genera", async () => {
   }
 });
 
+test("quiz nativo: tarjeta de respuesta se genera en verde y rojo", async () => {
+  const correctPath = await generateQuestionCard({
+    question: "思う",
+    answer: "おもう",
+    result: "correct",
+    deckLabel: "BTV1",
+    accent: "#C99A2E",
+    players: [{ name: "お兄ちゃん", score: 1, accent: "#C99A2E" }]
+  });
+  const wrongPath = await generateQuestionCard({
+    question: "思う",
+    answer: "おもう",
+    result: "wrong",
+    deckLabel: "BTV1",
+    accent: "#C99A2E",
+    players: [{ name: "お兄ちゃん", score: 0, accent: "#C99A2E" }]
+  });
+  try {
+    assert.ok(fs.existsSync(correctPath) && fs.statSync(correctPath).size > 10000);
+    assert.ok(fs.existsSync(wrongPath) && fs.statSync(wrongPath).size > 10000);
+    assert.notDeepEqual(fs.readFileSync(correctPath), fs.readFileSync(wrongPath));
+  } finally {
+    cleanupQuestionCard(correctPath);
+    cleanupQuestionCard(wrongPath);
+  }
+});
+
 test("quiz nativo: iniciar, responder y detener quiz individual", async () => {
   nativeQuiz.resetNativeQuizSessions();
   const sent = [];

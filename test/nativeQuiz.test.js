@@ -265,6 +265,33 @@ test("quiz nativo: se puede fallar y reintentar; si luego acierta cuenta el punt
   nativeQuiz.resetNativeQuizSessions();
 });
 
+test("quiz nativo: quiz libre con argumentos no cuenta para rol y respeta su configuración", async () => {
+  nativeQuiz.resetNativeQuizSessions();
+  const sent = [];
+  const questionMessage = { id: "m1", async edit() { return this; }, async delete() {} };
+  const channel = { id: "chan-custom-test", guild: { id: "g1" }, async send(payload) { sent.push(payload); return questionMessage; } };
+  const member = { id: "u1", displayName: "Test", roles: { cache: new Map() }, user: { username: "Test", displayAvatarURL: () => null } };
+  const guild = { id: "g1", members: { fetch: async () => member }, roles: { fetch: async () => null }, channels: { fetch: async () => null } };
+  const client = { db: new FakeDb(), users: { fetch: async () => null } };
+  const started = await nativeQuiz.startSoloQuiz({
+    client, userId: "u1", deckShortName: "btv1", guild, channel,
+    custom: { questions: 3, maxMissed: 2, timeMs: 5000 }
+  });
+  assert.equal(started.ok, true);
+  assert.equal(started.custom, true);
+  assert.equal(started.target, 3);
+  assert.equal(started.maxMissed, 2);
+  assert.equal(started.timeLimitMs, 5000);
+  const session = nativeQuiz.getSession("chan-custom-test");
+  assert.equal(session.custom, true);
+  assert.equal(session.maxScore, 3);
+  assert.equal(session.maxMissed, 2);
+  assert.equal(session.timeLimitMs, 5000);
+  assert.match(sent[0].content, /Quiz libre BTV1/);
+  assert.match(sent[0].content, /No cuenta para rol/);
+  assert.equal(await nativeQuiz.stopByChannel("chan-custom-test", "cancelado"), true);
+});
+
 test("next quiz: elige el siguiente deck según el rol Hanny y prioriza promesa pendiente", async () => {
   const { nextDeckForMember } = await import("../commands/slash/next.js");
   const makeMember = roleId => ({ roles: { cache: new Map(roleId ? [[roleId, { id: roleId }]] : []) } });

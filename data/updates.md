@@ -2,7 +2,7 @@
 Resumen de lo nuevo y mejorado
 
 **Quiz**
-- `/quiz iniciar` — empieza un quiz del nivel que elijas.
+- `/quiz iniciar` — empieza un quiz del nivel que elijas; con `preguntas`, `fallos` o `tiempo` es quiz libre y no cuenta para rol.
 - `/next quiz` — inicia automáticamente el siguiente que te toca.
 - `/practicar` — entrena sin roles, sin Elo y sin límite de fallos.
 

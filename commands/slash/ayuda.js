@@ -24,7 +24,8 @@ function sectionEmbed(section) {
       "`ハニー → グリーンハニー → ブルーハニー → レッドハニー → ブラックハニー → 凶悪ハニー → スーパーハニー → ゴールデンハニー → ハニーキング`\n\n" +
       "**Comandos**\n" +
       "• `/next quiz` → inicia automáticamente el quiz que te toca.\n" +
-      "• `/quiz iniciar nivel:btvN` → presenta un nivel concreto.\n" +
+      "• `/quiz iniciar nivel:btvN` → presenta un nivel concreto (cuenta para rol).\n" +
+      "• `/quiz iniciar nivel:btvN preguntas:10 fallos:3 tiempo:5` → quiz libre con configuración propia; **no cuenta para rol**.\n" +
       "• `/quiz cancelar` → cancela tu quiz individual.\n" +
       "• `/practicar nivel:btvN preguntas:10` → entrena sin dar roles ni afectar Elo.\n\n" +
       "**Reglas del quiz individual**\n" +

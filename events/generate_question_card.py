@@ -6,7 +6,7 @@ from PIL import Image, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate_duel_card import (
     PAPER, PAPER_DARK, INK, INK_SOFT, MUTED, GOLD,
-    hex_rgb, mix, serif, sans, jp_sans, fit, hexagon, draw_hex, spaced
+    hex_rgb, mix, serif, sans, jp_sans, fit, hexagon, draw_hex, spaced, SDraw
 )
 from generate_hanny_card import make_canvas, has_jp
 
@@ -107,6 +107,15 @@ def build_question(data):
     else:
         accent = hex_rgb(data.get("accent"), (201, 154, 46))
     canvas, draw, accent, accent_soft, accent_deep = make_canvas(accent, seed=67)
+    if revealed:
+        # Teñir suavemente el papel y el panal existentes, sin añadir cajas.
+        tint = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        td = SDraw(tint)
+        td.rectangle((0, 0, W, H), fill=(*accent, 16))
+        td.ellipse((-180, -200, 520, 340), fill=(*accent, 44))
+        td.ellipse((720, 320, 1420, 860), fill=(*accent, 40))
+        canvas = Image.alpha_composite(canvas, tint)
+        draw = SDraw(canvas)
     word = answer if revealed else str(data.get("question") or "")
     deck_label = str(data.get("deckLabel") or "BTV").upper()
     sudden = bool(data.get("suddenDeath"))
@@ -122,16 +131,11 @@ def build_question(data):
         right = "MUERTE SÚBITA" if sudden else "LECTURA"
         right_color = (158, 62, 62) if sudden else MUTED
     spaced(draw, W - 64, 38, right, sans(12, True), right_color, spacing=3.0, anchor="r")
-    draw.line((64, 70, W - 64, 70), fill=(*GOLD, 150), width=1)
+    draw.line((64, 70, W - 64, 70), fill=(*accent_deep, 120) if revealed else (*GOLD, 150), width=1)
 
     # Palabra protagonista (centro, sin chocar con los marcadores)
     word_font = fit_word(draw, word)
     cy = 296
-    if revealed:
-        # Banda teñida de verde/rojo para que el resultado se lea de un vistazo.
-        band_fill = mix(accent, PAPER, 0.84)
-        draw.rounded_rectangle((118, 190, W - 118, 400), radius=28,
-                               fill=band_fill, outline=(*accent, 170), width=2)
     # Sombra muy suave (color mezclado con el papel, sin alpha que se vuelva oscura al convertir a RGB).
     shadow_color = mix(accent if revealed else INK, PAPER, 0.86)
     draw.text((W / 2 + 2, cy + 3), word, font=word_font, fill=shadow_color, anchor="mm")

@@ -292,6 +292,37 @@ test("quiz nativo: quiz libre con argumentos no cuenta para rol y respeta su con
   assert.equal(await nativeQuiz.stopByChannel("chan-custom-test", "cancelado"), true);
 });
 
+test("duelo nativo: anuncio de duelo de 3 envía tarjeta de los 3 puestos", async () => {
+  const { announceDuelResult } = await import("../lib/duelAnnounce.js");
+  const sends = [];
+  const channel = { async send(payload) { sends.push(payload); return {}; } };
+  const client = { users: { fetch: async () => null } };
+  const result = {
+    resolved: true,
+    mode: "ranked",
+    deck: "btv1",
+    players: ["a", "b", "c"],
+    ranking: ["a", "b", "c"],
+    placements: { a: 1, b: 2, c: 3 },
+    scores: { a: 20, b: 14, c: 8 },
+    outcomes: { a: 1, b: 0.5, c: 0 },
+    winnerId: "a",
+    loserId: "c",
+    elo: {
+      a: { before: 1000, after: 1020, delta: 20, streak: 1, rankBefore: 1, rankAfter: 1, totalBefore: 3, totalAfter: 3, rankDelta: 0 },
+      b: { before: 1000, after: 1000, delta: 0, streak: 0, rankBefore: 2, rankAfter: 2, totalBefore: 3, totalAfter: 3, rankDelta: 0 },
+      c: { before: 1000, after: 980, delta: -20, streak: -1, rankBefore: 3, rankAfter: 3, totalBefore: 3, totalAfter: 3, rankDelta: 0 }
+    }
+  };
+  await announceDuelResult({ channel, result, guild: null, client });
+  assert.equal(sends.length, 4);
+  assert.match(sends[0].content, /#1/);
+  assert.match(sends[0].content, /#3/);
+  const imageSends = sends.slice(1);
+  assert.equal(imageSends.length, 3);
+  assert.deepEqual(imageSends.map(s => s.files?.[0]?.name), ["duelo-puesto-1.png", "duelo-puesto-2.png", "duelo-puesto-3.png"]);
+});
+
 test("next quiz: elige el siguiente deck según el rol Hanny y prioriza promesa pendiente", async () => {
   const { nextDeckForMember } = await import("../commands/slash/next.js");
   const makeMember = roleId => ({ roles: { cache: new Map(roleId ? [[roleId, { id: roleId }]] : []) } });

@@ -58,9 +58,10 @@ def chip_positions(count):
     return [(left, top), (right, top), (left, bottom), (right, bottom)]
 
 
-def draw_player_chip(draw, x, y, w, h, player, accent_default):
+def draw_player_chip(draw, x, y, w, h, player, accent_default, score_limit=0):
     name = str(player.get("name") or "Jugador")
     score = int(player.get("score") or 0)
+    score_text = f"{score}/{int(score_limit)}" if score_limit else str(score)
     accent = hex_rgb(player.get("accent"), accent_default)
     accent_deep = mix(accent, INK, 0.38)
     leader = bool(player.get("leader"))
@@ -85,9 +86,12 @@ def draw_player_chip(draw, x, y, w, h, player, accent_default):
     draw.text((x + 58, y + h / 2 - 1), truncate(draw, name, name_font, w - 145),
               font=name_font, fill=INK, anchor="lm")
 
-    # Puntos a la derecha
-    score_font = fit(lambda s: serif(s, 700), str(score), 58, 34, 20)
-    draw.text((x + w - 18, y + h / 2 - 3), str(score), font=score_font, fill=accent_deep, anchor="rm")
+    # Puntos a la derecha (x/total si hay meta)
+    if score_limit:
+        score_font = fit(lambda s: serif(s, 700), score_text, 68, 28, 15)
+    else:
+        score_font = fit(lambda s: serif(s, 700), str(score), 58, 34, 20)
+    draw.text((x + w - 18, y + h / 2 - 3), score_text, font=score_font, fill=accent_deep, anchor="rm")
     draw.text((x + w - 18, y + h - 12), "PTS", font=sans(8, True), fill=MUTED, anchor="rm")
 
     if leader:
@@ -120,6 +124,7 @@ def build_question(data):
     deck_label = str(data.get("deckLabel") or "BTV").upper()
     sudden = bool(data.get("suddenDeath"))
     time_limit = data.get("timeLimit")
+    score_limit = int(data.get("scoreLimit") or 0)
     players = list(data.get("players") or [])
 
     # Cabecera
@@ -158,7 +163,7 @@ def build_question(data):
         enriched.append(item)
     positions = chip_positions(len(enriched))
     for (x, y), player in zip(positions, enriched):
-        draw_player_chip(draw, x, y, 264, 66, player, accent)
+        draw_player_chip(draw, x, y, 264, 66, player, accent, score_limit)
 
     # Pie / instrucción
     if revealed:

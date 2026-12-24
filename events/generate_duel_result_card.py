@@ -46,6 +46,9 @@ def build_result(data):
     accent = hex_rgb(data.get("accent"), (201, 154, 46))
     canvas, draw, accent, accent_soft, accent_deep = make_canvas(accent, seed=91)
     label, outcome_color = outcome_style(str(data.get("outcome") or "draw"))
+    custom_label = str(data.get("resultLabel") or "").strip()
+    if custom_label:
+        label = custom_label
 
     deck_label = str(data.get("deckLabel") or "BTV")
     mode_label = str(data.get("modeLabel") or "Ranked")

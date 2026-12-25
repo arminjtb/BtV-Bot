@@ -9,6 +9,7 @@ Resumen de lo nuevo y mejorado
 **Duelos**
 - `/duelo retar` — reta de 2 a 4 jugadores (ranked o casual).
 - `/duelo estado`, `/duelo ranking` y `/duelo cancelar`.
+- `/comparar @persona @rival` — cara a cara: marcador de enfrentamientos, Elo, récords y últimos duelos.
 - Ranked: 20 puntos. Casual: de 3 a 30 preguntas. Empate en la cima: muerte súbita.
 - Al terminar se envía una tarjeta por participante, ordenadas por puesto (top completo), con el marcador `x/20` visible durante el duelo.
 

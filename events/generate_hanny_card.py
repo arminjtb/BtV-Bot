@@ -33,49 +33,51 @@ def name_font(text, size, max_width, draw):
     return f
 
 
-def make_canvas(accent, seed=11):
+def make_canvas(accent, seed=11, width=None, height=None):
+    cw = int(width or W)
+    ch = int(height or H)
     accent_soft = mix(accent, PAPER, 0.74)
     accent_deep = mix(accent, INK, 0.38)
-    canvas = Image.new("RGBA", (W * SCALE, H * SCALE), (*PAPER, 255))
+    canvas = Image.new("RGBA", (cw * SCALE, ch * SCALE), (*PAPER, 255))
     rng = random.Random(seed)
 
-    tex = Image.new("RGBA", (W * SCALE, H * SCALE), (0, 0, 0, 0))
+    tex = Image.new("RGBA", (cw * SCALE, ch * SCALE), (0, 0, 0, 0))
     td = SDraw(tex)
-    for _ in range(2400):
-        x, y = rng.uniform(0, W), rng.uniform(0, H)
+    for _ in range(int(2400 * cw * ch / (W * H))):
+        x, y = rng.uniform(0, cw), rng.uniform(0, ch)
         r = rng.choice([0.6, 0.7, 0.9, 1.2])
         tone = rng.choice([(120, 96, 66, 14), (255, 255, 255, 22), (184, 140, 62, 12)])
         td.ellipse((x - r, y - r, x + r, y + r), fill=tone)
-    for _ in range(40):
-        x, y = rng.uniform(0, W), rng.uniform(0, H)
+    for _ in range(int(40 * cw * ch / (W * H))):
+        x, y = rng.uniform(0, cw), rng.uniform(0, ch)
         ln = rng.uniform(18, 64)
         td.line((x, y, x + ln, y + rng.uniform(-2, 2)), fill=(143, 110, 70, 15), width=1)
     canvas = Image.alpha_composite(canvas, tex)
 
-    honey = Image.new("RGBA", (W * SCALE, H * SCALE), (0, 0, 0, 0))
+    honey = Image.new("RGBA", (cw * SCALE, ch * SCALE), (0, 0, 0, 0))
     hd = SDraw(honey)
     r = 36
     dx = math.sqrt(3) * r
     dy = 1.5 * r
-    for row in range(-1, int(H / dy) + 2):
-        for col in range(-1, int(W / dx) + 2):
+    for row in range(-1, int(ch / dy) + 2):
+        for col in range(-1, int(cw / dx) + 2):
             cx = col * dx + (dx / 2 if row % 2 else 0)
             cy = row * dy
             pts = hexagon(cx, cy, r)
             hd.line(pts + [pts[0]], fill=(170, 136, 86, 24), width=1)
     canvas = Image.alpha_composite(canvas, honey)
 
-    wash = Image.new("RGBA", (W * SCALE, H * SCALE), (0, 0, 0, 0))
+    wash = Image.new("RGBA", (cw * SCALE, ch * SCALE), (0, 0, 0, 0))
     wd = SDraw(wash)
     wd.ellipse((-150, -170, 380, 230), fill=(*accent, 26))
-    wd.ellipse((900, 420, 1400, 810), fill=(*accent, 22))
+    wd.ellipse((cw - 300, ch - 210, cw + 200, ch + 180), fill=(*accent, 22))
     canvas = Image.alpha_composite(canvas, wash)
 
-    frame = Image.new("RGBA", (W * SCALE, H * SCALE), (0, 0, 0, 0))
+    frame = Image.new("RGBA", (cw * SCALE, ch * SCALE), (0, 0, 0, 0))
     fd = SDraw(frame)
-    fd.rounded_rectangle((18, 18, W - 18, H - 18), radius=22, outline=(*INK, 210), width=2)
-    fd.rounded_rectangle((27, 27, W - 27, H - 27), radius=16, outline=(*GOLD, 150), width=1)
-    for (cx, cy) in [(18, 18), (W - 18, 18), (18, H - 18), (W - 18, H - 18)]:
+    fd.rounded_rectangle((18, 18, cw - 18, ch - 18), radius=22, outline=(*INK, 210), width=2)
+    fd.rounded_rectangle((27, 27, cw - 27, ch - 27), radius=16, outline=(*GOLD, 150), width=1)
+    for (cx, cy) in [(18, 18), (cw - 18, 18), (18, ch - 18), (cw - 18, ch - 18)]:
         draw_hex(fd, cx, cy, 9, fill=PAPER, outline=INK, width=2)
         draw_hex(fd, cx, cy, 3.5, fill=GOLD)
     canvas = Image.alpha_composite(canvas, frame)

@@ -50,8 +50,9 @@ function sectionEmbed(section) {
       "• Tras cada ronda se revela la respuesta correcta y su significado.\n\n" +
       "**Otros comandos**\n" +
       "• `/duelo estado [miembro]`, `/duelo ranking`, `/duelo cancelar`.\n" +
+      "• `/comparar miembro rival` → tarjeta cara a cara: marcador de enfrentamientos, Elo, récords y últimos duelos.\n" +
       "• `/duelo cancelar` o el botón Cancelar detiene el quiz en curso y anula el duelo.\n" +
-      "• Al terminar un duelo ranked se envían tarjetas de ganador y perdedor con Elo y puesto."
+      "• Al terminar un duelo se envía una tarjeta por participante ordenadas por puesto (con Elo y puesto en ranked)."
     );
   } else if (section === "inmersion") {
     embed.setDescription(
@@ -85,7 +86,7 @@ function sectionEmbed(section) {
       "**Inmersión**\n" +
       "`/link` · `/log` · `/borrar-log` · `/ranking` · `/media` · `/inmersion-activa` · `/readathon` · `/calendario` · `/voting` · `/koreader` · `/bookmarks`\n\n" +
       "**Quizzes y duelos**\n" +
-      "`/quiz` · `/next` · `/practicar` · `/duelo` · `/perfil` · `/logros`\n\n" +
+      "`/quiz` · `/next` · `/practicar` · `/duelo` · `/comparar` · `/perfil` · `/logros`\n\n" +
       "**Social**\n" +
       "`/cumpleanos` · `/hora` · `/steam` · `/updates`\n\n" +
       "**Personajes y eventos**\n" +

@@ -159,7 +159,7 @@ test("torbox: aviso grande prohíbe trackers privados (Avistaz, AnimeBytes)", as
   assert.match(json.description, /NO DESCARGAR TORRENTS DE TRACKERS PRIVADOS/);
   assert.match(json.description, /Avistaz/);
   assert.match(json.description, /AnimeBytes/);
-  // El mensaje de bienvenida lleva el aviso primero y la info después.
+  // El mensaje de bienvenida lleva la info primero y el aviso después.
   const messages = new Map();
   const payloads = [];
   const channel = {
@@ -171,8 +171,8 @@ test("torbox: aviso grande prohíbe trackers privados (Avistaz, AnimeBytes)", as
   const db = { async findOne(f) { return docs.get(f._id) || null; }, async updateOne(f, u) { docs.set(f._id, { ...(docs.get(f._id) || {}), ...(u.$set || {}) }); } };
   await ensureTorboxIntro({ db, channels: { async fetch() { return channel; } } }, { channelId: "ch" });
   assert.equal(payloads[0].embeds.length, 2);
-  assert.match(payloads[0].embeds[0].toJSON().description, /NO DESCARGAR TORRENTS/);
-  assert.match(payloads[0].embeds[1].toJSON().title, /TorBox/);
+  assert.match(payloads[0].embeds[0].toJSON().title, /TorBox/);
+  assert.match(payloads[0].embeds[1].toJSON().description, /NO DESCARGAR TORRENTS/);
 });
 
 test("torbox: ensureTorboxIntro edita la bienvenida existente si cambia la versión", async () => {
@@ -199,8 +199,9 @@ test("torbox: ensureTorboxIntro edita la bienvenida existente si cambia la versi
   assert.equal(sends, 0);
   assert.equal(edits.length, 1);
   assert.equal(edits[0].embeds.length, 2);
-  assert.match(edits[0].embeds[0].toJSON().description, /NO DESCARGAR TORRENTS DE TRACKERS PRIVADOS/);
-  assert.equal(docs.get(TORBOX_INTRO_ID).version, 2);
+  assert.match(edits[0].embeds[0].toJSON().title, /TorBox/);
+  assert.match(edits[0].embeds[1].toJSON().description, /NO DESCARGAR TORRENTS DE TRACKERS PRIVADOS/);
+  assert.equal(docs.get(TORBOX_INTRO_ID).version, 3);
 });
 
 test("torbox: ensureTorboxIntro publica una vez, fija, guarda en Mongo y no duplica", async () => {

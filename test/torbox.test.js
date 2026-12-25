@@ -152,6 +152,57 @@ test("torbox: bienvenida explica qué acepta y enlaza la página de hosts", () =
   assert.match(allText, /Cancelar/);
 });
 
+test("torbox: aviso grande prohíbe trackers privados (Avistaz, AnimeBytes)", async () => {
+  const { buildTorboxWarningEmbed } = await import("../lib/torboxIntro.js");
+  const json = buildTorboxWarningEmbed().toJSON();
+  assert.equal(json.color, 0xed4245);
+  assert.match(json.description, /NO DESCARGAR TORRENTS DE TRACKERS PRIVADOS/);
+  assert.match(json.description, /Avistaz/);
+  assert.match(json.description, /AnimeBytes/);
+  // El mensaje de bienvenida lleva el aviso primero y la info después.
+  const messages = new Map();
+  const payloads = [];
+  const channel = {
+    id: "ch", topic: "x", isTextBased: () => true,
+    messages: { async fetch() { return null; } },
+    async send(payload) { payloads.push(payload); const m = { id: "m1", pinned: false, async pin() {} }; messages.set(m.id, m); return m; }
+  };
+  const docs = new Map();
+  const db = { async findOne(f) { return docs.get(f._id) || null; }, async updateOne(f, u) { docs.set(f._id, { ...(docs.get(f._id) || {}), ...(u.$set || {}) }); } };
+  await ensureTorboxIntro({ db, channels: { async fetch() { return channel; } } }, { channelId: "ch" });
+  assert.equal(payloads[0].embeds.length, 2);
+  assert.match(payloads[0].embeds[0].toJSON().description, /NO DESCARGAR TORRENTS/);
+  assert.match(payloads[0].embeds[1].toJSON().title, /TorBox/);
+});
+
+test("torbox: ensureTorboxIntro edita la bienvenida existente si cambia la versión", async () => {
+  const docs = new Map([[TORBOX_INTRO_ID, { messageId: "old" }]]); // sin version → v1
+  const db = {
+    async findOne(f) { return docs.get(f._id) || null; },
+    async updateOne(f, u) { docs.set(f._id, { ...(docs.get(f._id) || {}), ...(u.$set || {}) }); }
+  };
+  const edits = [];
+  const oldMessage = {
+    id: "old", pinned: true,
+    async edit(payload) { edits.push(payload); return this; },
+    async pin() { this.pinned = true; }
+  };
+  let sends = 0;
+  const channel = {
+    id: "ch", topic: "x", isTextBased: () => true,
+    messages: { async fetch(id) { return id === "old" ? oldMessage : null; } },
+    async send() { sends += 1; return oldMessage; }
+  };
+  const res = await ensureTorboxIntro({ db, channels: { async fetch() { return channel; } } }, { channelId: "ch" });
+  assert.equal(res.ok, true);
+  assert.equal(res.reused, true);
+  assert.equal(sends, 0);
+  assert.equal(edits.length, 1);
+  assert.equal(edits[0].embeds.length, 2);
+  assert.match(edits[0].embeds[0].toJSON().description, /NO DESCARGAR TORRENTS DE TRACKERS PRIVADOS/);
+  assert.equal(docs.get(TORBOX_INTRO_ID).version, 2);
+});
+
 test("torbox: ensureTorboxIntro publica una vez, fija, guarda en Mongo y no duplica", async () => {
   const docs = new Map();
   const db = {

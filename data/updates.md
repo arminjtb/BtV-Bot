@@ -32,4 +32,8 @@ Resumen de lo nuevo y mejorado
 - `/steam vincular`, `/steam umbral` y `/steam estado`.
 - Avisa por DM cuando hay un descuento según tu umbral.
 
+**TorBox**
+- Canal de descargas: magnets, links de hosters y archivos `.torrent` (hasta 10 por mensaje).
+- Hosts permitidos: https://torbox.app/hosters
+
 **BtV es una comunidad de inmersión en japonés. Gracias por estudiar y sumergirte con nosotros.**

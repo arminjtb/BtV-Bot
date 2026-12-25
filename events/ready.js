@@ -1,5 +1,6 @@
 import { startVoiceTracker } from "../lib/voiceTracker.js";
 import { startUmaruAvatar } from "../lib/umaruAvatar.js";
+import { ensureTorboxIntro } from "../lib/torboxIntro.js";
 
 export default {
   name: "clientReady",
@@ -17,5 +18,8 @@ export default {
     } catch (err) {
       console.warn("[umaruAvatar] No pude iniciar el sistema de avatar:", err?.message || err);
     }
+    ensureTorboxIntro(client).catch(err =>
+      console.warn("[torboxIntro] Error preparando la bienvenida:", err?.message || err)
+    );
   }
 };

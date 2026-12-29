@@ -1,35 +1,12 @@
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, Events } from "discord.js";
+import { Events } from "discord.js";
 import axios from "../lib/http.js";
 import torbox from "../lib/torbox.js";
 import torboxDownloads from "../lib/torboxDownloads.js";
+import { toEmbed, componentsForJob } from "../lib/torboxUi.js";
 
 const WARNING_TTL_MS = 12000;
-const ERROR_EMBED_TTL_MS = 45000;
 const MAX_TORRENT_BYTES = 5 * 1024 * 1024;
 const MAX_ITEMS = torbox.MAX_ITEMS_PER_MESSAGE || 10;
-
-function toEmbed(data) {
-  const embed = new EmbedBuilder()
-    .setColor(data.color)
-    .setTitle(data.title)
-    .setDescription(data.description)
-    .setFooter({ text: data.footer })
-    .setTimestamp();
-
-  if (data.fields?.length) embed.addFields(data.fields);
-  if (data.url) embed.setURL(data.url);
-  return embed;
-}
-
-function buildCancelRow(jobId) {
-  return new ActionRowBuilder().addComponents(
-    new ButtonBuilder()
-      .setCustomId(`torboxCancel:${jobId}`)
-      .setLabel("Cancelar")
-      .setEmoji("🛑")
-      .setStyle(ButtonStyle.Danger)
-  );
-}
 
 // Manda un aviso corto y se autodestruye — el canal debe quedar limpio salvo por las descargas
 // activas, así que ni los avisos de error se quedan pegados.
@@ -79,15 +56,6 @@ export function describeHostRejection(check, mention = "") {
     return `${prefix}**${check.hosterName || check.host}** no está disponible en TorBox ahora mismo${note}. Hosts permitidos: ${torbox.HOSTERS_PAGE_URL}`;
   }
   return `${prefix}\`${check.host}\` no está en la lista de hosts permitidos por TorBox. Mira cuáles sí: ${torbox.HOSTERS_PAGE_URL}`;
-}
-
-// Los embeds de error (link roto, API caída, etc.) se borran solos para no ensuciar el canal.
-function scheduleErrorCleanup(db, jobId, message) {
-  const timer = setTimeout(async () => {
-    await message.delete?.().catch(() => {});
-    await torboxDownloads.markDone(db, jobId, { errorDismissed: true }).catch(() => {});
-  }, ERROR_EMBED_TTL_MS);
-  timer.unref?.();
 }
 
 export default {
@@ -187,12 +155,9 @@ export default {
       const embed = toEmbed(torboxDownloads.buildJobEmbedData(job));
       const sent = await message.channel.send({
         embeds: [embed],
-        components: job.state === "error" ? [] : [buildCancelRow(job._id)]
+        components: componentsForJob(job)
       }).catch(() => null);
-      if (sent) {
-        await torboxDownloads.setMessageId(db, job._id, sent.id);
-        if (job.state === "error") scheduleErrorCleanup(db, job._id, sent);
-      }
+      if (sent) await torboxDownloads.setMessageId(db, job._id, sent.id);
     }
   }
 };

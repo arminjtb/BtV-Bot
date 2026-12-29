@@ -242,10 +242,11 @@ def generate_win(bg_path, avatar_url, role_name, score, max_score, username, out
 
 
 # ── No superado (diseño propio, SIN el arte sorpresa) ────────────────────
-def generate_fail(avatar_url, role_name, score, max_score, username, out_path):
+def generate_fail(avatar_url, role_name, score, max_score, username, out_path, mode=None):
+    cancelled = mode == "cancelled"
     accent = hex_rgb("#8E3B46")  # ciruela
     canvas, draw, accent, accent_soft, accent_deep = make_canvas(accent, seed=97)
-    draw_header(draw, "Hanny Quiz", "BTV · RESULTADO DEL QUIZ", "NO SUPERADO", accent, accent_deep)
+    draw_header(draw, "Hanny Quiz", "BTV · RESULTADO DEL QUIZ", "QUIZ CANCELADO" if cancelled else "NO SUPERADO", accent, accent_deep)
 
     accent, accent_deep = paste_hex_avatar(canvas, avatar_url, username, 196, 214, 92)
     draw = SDraw(canvas)
@@ -260,8 +261,8 @@ def generate_fail(avatar_url, role_name, score, max_score, username, out_path):
     draw.line((196 - rw / 2 - 40, 398, 196 - rw / 2 - 12, 398), fill=(*GOLD, 160), width=1)
     draw.line((196 + rw / 2 + 12, 398, 196 + rw / 2 + 40, 398), fill=(*GOLD, 160), width=1)
 
-    pill_font = sans(13, True)
-    pill_text = "NO SUPERADO"
+    pill_font = sans(12 if cancelled else 13, True)
+    pill_text = "QUIZ CANCELADO" if cancelled else "NO SUPERADO"
     pill_w = spaced_width(draw, pill_text, pill_font, 2.0) + 42
     p0 = 196 - pill_w / 2
     draw.rounded_rectangle((p0, 424, p0 + pill_w, 456), radius=16, fill=accent)
@@ -276,15 +277,20 @@ def generate_fail(avatar_url, role_name, score, max_score, username, out_path):
     spaced(draw, x0, 124, "RESULTADO", sans(11, True), MUTED, spacing=3.0)
     spaced(draw, x1, 124, "PUEDES REINTENTARLO", sans(9, True), MUTED, spacing=2.0, anchor="r")
 
-    # Kanji de no superado
-    kf = font_file(SHIPPORI, 138)
+    # Kanji de no superado / cancelado
+    big_text = "中止" if cancelled else "不合格"
+    kf = font_file(SHIPPORI, 156 if cancelled else 138)
     kx, ky = (x0 + x1) / 2, 276
-    draw.text((kx + 4, ky + 4), "不合格", font=kf, fill=mix(accent, PAPER, 0.72), anchor="mm")
-    draw.text((kx, ky), "不合格", font=kf, fill=mix(accent_deep, INK, 0.45), anchor="mm")
+    draw.text((kx + 4, ky + 4), big_text, font=kf, fill=mix(accent, PAPER, 0.72), anchor="mm")
+    draw.text((kx, ky), big_text, font=kf, fill=mix(accent_deep, INK, 0.45), anchor="mm")
     draw.line((kx - 190, 368, kx + 190, 368), fill=(*accent, 170), width=2)
 
-    draw.text((kx, 402), "Puedes intentarlo de nuevo", font=serif(30, 620), fill=INK, anchor="mm")
-    draw.text((kx, 440), "¡No te rindas! もう一度頑張ろう", font=jp_sans(17), fill=INK_SOFT, anchor="mm")
+    if cancelled:
+        draw.text((kx, 402), "Quiz cancelado", font=serif(30, 620), fill=INK, anchor="mm")
+        draw.text((kx, 440), "Puedes intentarlo de nuevo cuando quieras", font=jp_sans(16), fill=INK_SOFT, anchor="mm")
+    else:
+        draw.text((kx, 402), "Puedes intentarlo de nuevo", font=serif(30, 620), fill=INK, anchor="mm")
+        draw.text((kx, 440), "¡No te rindas! もう一度頑張ろう", font=jp_sans(17), fill=INK_SOFT, anchor="mm")
 
     # Caja de puntuación
     box_w, box_h = 260, 72
@@ -316,6 +322,8 @@ if __name__ == "__main__":
     passed = a.passed.lower() == "true"
     if a.mode == "noquiz":
         generate_legacy(a.bg_path, a.avatar_url, a.role_name, passed, a.score, a.max_score, a.username, a.output_path, a.mode)
+    elif a.mode == "cancelled":
+        generate_fail(a.avatar_url, a.role_name, a.score, a.max_score, a.username, a.output_path, mode="cancelled")
     elif passed:
         generate_win(a.bg_path, a.avatar_url, a.role_name, a.score, a.max_score, a.username, a.output_path)
     else:

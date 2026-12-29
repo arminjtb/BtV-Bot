@@ -11,7 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.join(__dirname, '..'); 
 
 export async function generateQuizImage(data) {
-    const { level, avatarUrl, roleName, passed, score, maxScore, username } = data;
+    const { level, avatarUrl, roleName, passed, score, maxScore, username, mode } = data;
     
     const scriptPath = path.join(__dirname, 'generate_quiz_image.py'); // Sigue en events
     const bgPath = path.join(ROOT_DIR, 'images', `${level}.png`);      // Ahora busca en BtV-Bot/images
@@ -34,6 +34,7 @@ export async function generateQuizImage(data) {
         username,
         outPath
     ];
+    if (mode) args.push(String(mode));
 
     const pythonCmd = process.platform === 'win32' ? 'python' : 'python3';
     

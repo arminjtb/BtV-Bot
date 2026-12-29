@@ -49,9 +49,11 @@ class FakeDb {
       doc = { _id: filter._id, ...this.clone(update.$setOnInsert || {}) };
       this.docs.set(doc._id, doc);
       Object.assign(doc, this.clone(update.$set || {}));
+      for (const [k, v] of Object.entries(update.$inc || {})) doc[k] = (Number(doc[k]) || 0) + v;
       return { matchedCount: 0, modifiedCount: 0, upsertedCount: 1 };
     }
     Object.assign(doc, this.clone(update.$set || {}));
+    for (const [k, v] of Object.entries(update.$inc || {})) doc[k] = (Number(doc[k]) || 0) + v;
     return { matchedCount: 1, modifiedCount: 1, upsertedCount: 0 };
   }
   async findOneAndUpdate(filter, update, options = {}) {
@@ -382,4 +384,82 @@ test("perfil: tarjeta Hanny se genera y /ayuda devuelve secciones válidas", asy
     const ids = payload.components.flatMap(row => row.components.map(c => c.data.custom_id));
     assert.ok(ids.every(id => id.startsWith("ayuda:") && id.endsWith(":42")));
   }
+});
+
+test("quiz nativo: tarjeta de quiz cancelado se genera", async () => {
+  const { generateQuizImage, cleanupTempImage } = await import("../events/imageGenerator.js");
+  const path = await generateQuizImage({
+    level: 1, avatarUrl: "none", roleName: "ハニー",
+    passed: false, score: 18, maxScore: 50, username: "Test",
+    mode: "cancelled"
+  });
+  try {
+    assert.ok(path && fs.existsSync(path));
+    assert.ok(fs.statSync(path).size > 10000);
+  } finally {
+    cleanupTempImage(path);
+  }
+});
+
+test("quiz nativo: cancelar el quiz lo anuncia como cancelado con puntuación, fallos y botón Fallos al DM", async () => {
+  nativeQuiz.resetNativeQuizSessions();
+  const wordFails = (await import("../lib/wordFails.js")).default;
+  const db = new FakeDb();
+  const sent = [];
+  const questionMessage = { id: "m-cancel", async edit() { return this; }, async delete() {} };
+  const channel = { id: "chan-cancel-test", guild: { id: "g1" }, async send(payload) { sent.push(payload); return questionMessage; } };
+  const member = { id: "u1", displayName: "Test", roles: { cache: new Map() }, user: { username: "Test", displayAvatarURL: () => null } };
+  const guild = { id: "g1", members: { fetch: async () => member }, roles: { fetch: async () => null }, channels: { fetch: async () => null } };
+  const client = { db, users: { fetch: async () => null } };
+
+  async function startAndCancel(custom) {
+    sent.length = 0;
+    const started = await nativeQuiz.startSoloQuiz({ client, userId: "u1", deckShortName: "btv1", guild, channel, custom });
+    assert.equal(started.ok, true);
+    const session = nativeQuiz.getSession("chan-cancel-test");
+    const player = session.players.get("u1");
+    const q = session.current.question;
+    player.score = custom ? 3 : 18;
+    player.wrong = custom ? 1 : 4;
+    session.mistakes.set("u1", [{
+      key: wordFails.wordFailKey(q.question, q.answers),
+      word: q.question,
+      reading: q.answers.join(" / "),
+      meaning: q.comment,
+      kind: "fallo"
+    }]);
+    assert.equal(await nativeQuiz.stopSoloByUser("u1", "cancelado"), true);
+    assert.equal(nativeQuiz.getSession("chan-cancel-test"), null);
+    return session;
+  }
+
+  // Oficial: imagen "QUIZ CANCELADO" + mensaje con 18/50 y botón.
+  await startAndCancel(null);
+  const officialMsg = sent.find(p => /Quiz cancelado/.test(p.content || ""));
+  assert.ok(officialMsg, "mensaje de quiz cancelado");
+  assert.match(officialMsg.content, /18\/50/);
+  assert.ok(Array.isArray(officialMsg.files) && officialMsg.files.length === 1, "debe incluir la tarjeta");
+  const officialBtn = officialMsg.components?.[0]?.components?.[0]?.data?.custom_id;
+  assert.match(officialBtn, /^fallos:dm:/);
+  const reports1 = await db.find({ kind: "quizMistakeReport" }).toArray();
+  assert.equal(reports1.length, 1);
+  assert.equal(reports1[0].mode, "oficial");
+  assert.equal(reports1[0].score, 18);
+  assert.equal(reports1[0].maxScore, 50);
+  const stats = await wordFails.listUserWordFails(db, "u1");
+  assert.equal(stats.length, 1);
+  assert.equal(stats[0].wrongCount, 1);
+
+  // Libre: resumen cancelado con 3/10 y botón.
+  await startAndCancel({ questions: 10, maxMissed: 3, timeMs: 5000 });
+  const customMsg = sent.find(p => /Quiz libre cancelado/.test(p.content || ""));
+  assert.ok(customMsg, "mensaje de quiz libre cancelado");
+  assert.match(customMsg.content, /3\/10/);
+  assert.match(customMsg.content, /Fallos: \*\*1\*\*/);
+  assert.ok(customMsg.components?.length === 1);
+  const reports2 = await db.find({ kind: "quizMistakeReport" }).toArray();
+  assert.equal(reports2.length, 2);
+  assert.equal(reports2[1].mode, "libre");
+  assert.equal(reports2[1].maxScore, 10);
+  nativeQuiz.resetNativeQuizSessions();
 });

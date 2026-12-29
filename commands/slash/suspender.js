@@ -101,7 +101,9 @@ export default {
       if (reason) lines.push(`-# Motivo: ${reason}`);
       if (result.suspendedUntil) {
         const unix = Math.floor(new Date(result.suspendedUntil).getTime() / 1000);
-        lines.push(`-# Suspensión temporal hasta <t:${unix}:f> (<t:${unix}:R>). Al cumplirse recupera su acceso automáticamente sin hacer el quiz.`);
+        lines.push(`-# El botón **Lo haré después** queda bloqueado hasta <t:${unix}:f> (<t:${unix}:R>): hasta entonces solo puede entrar aprobando el quiz; después podrá entrar con el botón (acceso provisional **${result.accessRole.name}** + **FE@ SIN QUIZ**, sin recuperar sus roles anteriores).`);
+      } else {
+        lines.push(`-# El botón **Lo haré después** queda bloqueado: debe aprobar el quiz para volver.`);
       }
       if (result.promiseRoleId) {
         lines.push(`-# Queda solo con el rol **FE@ SIN QUIZ** (sin roles Hanny). Umaru le recordará el quiz a los 50, 100 y 150 mensajes (y luego cada 150).`);

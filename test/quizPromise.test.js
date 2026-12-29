@@ -278,8 +278,19 @@ test("quizPromise: forceQuizPromise quita TODOS los roles Hanny (incluido ハニ
   assert.deepEqual(pending.previousRoleIds, [accessId, btv2, btv4]);
 });
 
-test("quizPromise: suspensión con time guarda suspendedUntil y vencida devuelve acceso sin quiz", async () => {
-  const { forceQuizPromise, releaseExpiredSuspensions, buildSuspendedPrompt } = await import("../lib/quizPromiseFlow.js");
+test("quizPromise: lateEntryGate bloquea hasta suspendedUntil y luego deja pasar", () => {
+  const until = new Date("2026-12-30T12:00:00Z");
+  assert.deepEqual(quizPromise.lateEntryGate({ suspendedUntil: until }, new Date("2026-12-29T12:00:00Z")).blocked, true);
+  assert.deepEqual(quizPromise.lateEntryGate({ suspendedUntil: until }, new Date("2026-12-30T11:59:59Z")).blocked, true);
+  assert.equal(quizPromise.lateEntryGate({ suspendedUntil: until }, new Date("2026-12-30T12:00:00Z")).blocked, false);
+  assert.equal(quizPromise.lateEntryGate({ suspendedUntil: until }, new Date("2026-12-31T00:00:00Z")).blocked, false);
+  // Sin fecha (suspensión indefinida): siempre bloqueado.
+  assert.equal(quizPromise.lateEntryGate({}, new Date("2030-01-01T00:00:00Z")).blocked, true);
+  assert.equal(quizPromise.lateEntryGate(null, new Date()).blocked, true);
+});
+
+test("quizPromise: suspensión con time guarda suspendedUntil y el prompt trae ambos botones", async () => {
+  const { forceQuizPromise, buildSuspendedPrompt } = await import("../lib/quizPromiseFlow.js");
   const umaru = (await import("../lib/umaru.js")).default;
   const config = (await import("../lib/config.js")).default;
   const db = new FakeDb();
@@ -302,20 +313,12 @@ test("quizPromise: suspensión con time guarda suspendedUntil y vencida devuelve
       remove: async id => { memberRoles.delete(id); }
     }
   };
-  const sent = [];
-  const quizChannel = {
-    id: "quiz-entry",
-    isTextBased: () => true,
-    async send(payload) { sent.push(payload); return { id: "m1" }; }
-  };
   const guild = {
     id: "g1",
     roles: {
       cache: { get: id => roles.get(id), values: () => roles.values(), has: id => roles.has(id) },
       create: async () => { throw new Error("no debería crear"); }
-    },
-    members: { fetch: async () => member },
-    channels: { cache: new Map([["quiz-entry", quizChannel]]), fetch: async () => quizChannel }
+    }
   };
 
   const res = await forceQuizPromise({
@@ -332,37 +335,98 @@ test("quizPromise: suspensión con time guarda suspendedUntil y vencida devuelve
   const prompt = buildSuspendedPrompt(member, { suspendedUntil: res.suspendedUntil });
   assert.match(prompt.content, /<@88>/);
   assert.match(prompt.content, /<t:\d+:R>/);
-  assert.equal(prompt.components[0].components[0].data.custom_id, "quizpromise:help:88");
+  assert.match(prompt.content, /Lo haré después/);
+  const ids = prompt.components[0].components.map(c => c.data.custom_id);
+  assert.deepEqual(ids, ["quizpromise:help:88", "quizpromise:later:88"]);
+});
 
-  const client = {
-    db,
-    guilds: { cache: new Map([["g1", guild]]), fetch: async () => guild }
+test("quizPromise: Lo haré después queda bloqueado durante el time y luego da acceso provisional sin recuperar roles", async () => {
+  const { forceQuizPromise, handleQuizPromiseInteraction } = await import("../lib/quizPromiseFlow.js");
+  const umaru = (await import("../lib/umaru.js")).default;
+  const config = (await import("../lib/config.js")).default;
+  const db = new FakeDb();
+  const now = new Date("2026-12-29T12:00:00Z");
+  const accessId = config.UMARU.quizAccessRoleId;
+  const btv3 = umaru.HANNY_ROLES[2].roleId;
+  const roles = new Map([
+    [accessId, { id: accessId, name: "ハニー" }],
+    [btv3, { id: btv3, name: "ブルーハニー" }],
+    ["feo-role", { id: "feo-role", name: "FE@ SIN QUIZ" }]
+  ]);
+  const memberRoles = new Set([accessId, btv3]);
+  const member = {
+    id: "88",
+    displayName: "Test",
+    user: { username: "Test" },
+    roles: {
+      cache: { has: id => memberRoles.has(id) },
+      add: async id => { memberRoles.add(id); },
+      remove: async id => { memberRoles.delete(id); }
+    }
+  };
+  const guild = {
+    id: "g1",
+    roles: {
+      cache: { get: id => roles.get(id), values: () => roles.values(), has: id => roles.has(id) },
+      create: async () => { throw new Error("no debería crear"); }
+    },
+    members: { fetch: async () => member }
+  };
+  await forceQuizPromise({
+    member, guild, db, adminId: "admin-1", channelId: "c1", reason: "reflexión",
+    durationMs: 24 * 60 * 60 * 1000, now
+  });
+  assert.equal(memberRoles.has(accessId), false);
+
+  const makeInteraction = () => {
+    const replies = [];
+    return {
+      replies,
+      customId: "quizpromise:later:88",
+      user: { id: "88" },
+      guild,
+      client: { db },
+      channelId: "c1",
+      deferReply: async () => {},
+      editReply: async payload => { replies.push(payload); }
+    };
   };
 
-  // Antes de vencer: no se libera.
-  let out = await releaseExpiredSuspensions(client, { now: new Date(now.getTime() + 60 * 1000) });
-  assert.equal(out.released.length, 0);
+  // Antes de que pase el time: bloqueado, no da acceso.
+  const early = makeInteraction();
+  await handleQuizPromiseInteraction(early);
   assert.equal(memberRoles.has(accessId), false);
-  assert.equal((await quizPromise.isPending(db, "88"))?.status, "pending");
+  assert.match(early.replies[0].content, /no puedes entrar con el botón/);
+  assert.match(early.replies[0].content, /<t:\d+:R>/);
 
-  // Al vencer: recupera ハニー y ブルーハニー, pierde FE@ SIN QUIZ, promesa completada y aviso.
-  out = await releaseExpiredSuspensions(client, { now: new Date(now.getTime() + 24 * 60 * 60 * 1000) });
-  assert.equal(out.released.length, 1);
-  assert.equal(out.released[0].userId, "88");
+  // Pasado el time (usamos un fake de Date.now para el gate): da acceso provisional,
+  // conserva FE@ SIN QUIZ, NO recupera roles anteriores y la promesa sigue pendiente.
+  const realNow = Date.now;
+  const future = now.getTime() + 24 * 60 * 60 * 1000 + 1000;
+  Date.now = () => future;
+  // new Date() dentro del handler usa el reloj real; sustituimos el Date temporalmente.
+  const RealDate = Date;
+  class FakeDate extends RealDate {
+    constructor(...args) { super(...(args.length ? args : [future])); }
+    static now() { return future; }
+  }
+  globalThis.Date = FakeDate;
+  try {
+    const late = makeInteraction();
+    await handleQuizPromiseInteraction(late);
+    assert.match(late.replies[0].content, /Acceso provisional/);
+  } finally {
+    globalThis.Date = RealDate;
+    Date.now = realNow;
+  }
+
   assert.equal(memberRoles.has(accessId), true);
-  assert.equal(memberRoles.has(btv3), true);
-  assert.equal(memberRoles.has("feo-role"), false);
+  assert.equal(memberRoles.has("feo-role"), true);
+  assert.equal(memberRoles.has(btv3), false);
   const after = await quizPromise.getPromise(db, "88");
-  assert.equal(after.status, "completed");
-  assert.equal(after.completedBy, "timeout");
-  assert.equal(sent.length, 1);
-  assert.match(sent[0].content, /Suspensión cumplida/);
-  assert.match(sent[0].content, /<@88>/);
-
-  // Una segunda pasada ya no hace nada.
-  out = await releaseExpiredSuspensions(client, { now: new Date(now.getTime() + 48 * 60 * 60 * 1000) });
-  assert.equal(out.released.length, 0);
-  assert.equal(sent.length, 1);
+  assert.equal(after.status, "pending");
+  assert.equal(after.source, "admin");
+  assert.equal(after.reason, "reflexión");
 });
 
 test("suspender: comando admin con opción miembro obligatoria y opción time opcional", async () => {

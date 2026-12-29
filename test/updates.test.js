@@ -16,11 +16,14 @@ function fakeInteraction({ userId = config.UMARU.ownerId } = {}) {
   };
 }
 
-test("updates: el archivo existe y trae las secciones actuales", () => {
+test("updates: el archivo existe y solo anuncia lo nuevo del quiz", () => {
   const text = readUpdatesMessage();
   assert.ok(text.includes("Actualización de Umaru"));
-  for (const heading of ["Quiz", "Duelos", "Tarjetas y perfil", "Logros", "Umaru", "Steam"]) {
-    assert.ok(text.includes(heading), `falta la sección ${heading}`);
+  assert.ok(text.includes("**Quiz**"));
+  assert.ok(text.includes("Fallos al DM"));
+  assert.ok(text.includes("/fallos ranking"));
+  for (const oldHeading of ["Duelos", "Tarjetas y perfil", "Logros", "Steam", "TorBox"]) {
+    assert.ok(!text.includes(`**${oldHeading}**`), `no debería repetir ${oldHeading}`);
   }
 });
 

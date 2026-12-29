@@ -75,7 +75,7 @@ test("recordatorio: rechaza fechas pasadas, inválidas y demasiado lejanas", () 
   assert.match(bad("25/12/2026 25:00").error, /hora|entendí/);
 });
 
-test("recordatorio: embed lindo con campos, footer y mención", () => {
+test("recordatorio: embed del aviso solo lleva la nota, mención y footer (sin ID ni creado)", () => {
   const reminder = {
     reminderId: "abc12345",
     userId: "77",
@@ -85,16 +85,12 @@ test("recordatorio: embed lindo con campos, footer y mención", () => {
   };
   const embed = reminders.buildReminderEmbed(reminder).toJSON();
   assert.equal(embed.color, 0xd9a23b);
-  assert.match(embed.title, /recordatorio/i);
+  assert.equal(embed.title, "⏰ ¡Recordatorio!");
   assert.match(embed.description, /Sacar la basura/);
-  const fieldNames = embed.fields.map(f => f.name);
-  assert.ok(fieldNames.includes("🕒 Programado para"));
-  assert.ok(fieldNames.includes("🆔 ID"));
-  const scheduled = embed.fields.find(f => f.name === "🕒 Programado para").value;
-  const unix = Math.floor(new Date("2026-12-29T18:30:00Z").getTime() / 1000);
-  assert.ok(scheduled.includes(`<t:${unix}:F>`) && scheduled.includes(`<t:${unix}:R>`));
+  assert.ok(!embed.fields || embed.fields.length === 0, "sin campos de ID/creado/programado");
   assert.equal(embed.footer.text, "BtV · Recordatorios");
   assert.ok(embed.timestamp);
+  assert.ok(!JSON.stringify(embed).includes("abc12345"), "el ID no aparece en el aviso");
 
   const payload = reminders.buildReminderPayload(reminder);
   assert.match(payload.content, /^<@77> /);

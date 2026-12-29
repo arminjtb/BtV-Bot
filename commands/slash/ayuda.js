@@ -76,6 +76,7 @@ function sectionEmbed(section) {
       "• `/cumpleanos poner|ver|borrar|no-me-interesa` → registra tu cumpleaños para que Umaru te felicite; `no-me-interesa` desactiva los recordatorios.\n" +
       "• `/hora poner|ver|borrar` → guárdale tu hora local actual para que sepa cuándo es tarde para ti.\n" +
       "• `/recordatorio crear que:... cuando:...` → te avisa con una mención y un embed (acepta `30m`, `3h`, `1d`, `25/12/26`, `2026-12-31 18:30`, `mañana 9:00`…); `lista` y `cancelar` para gestionarlos.\n" +
+      "• `/fallos ranking|mias|de|borrar` → palabras que fallas en quizzes y duelos: ranking anónimo del servidor, tu lista (con botón para exportar `.txt` y `.tsv`), la de otro miembro y borrar tu historial.\n" +
       "• `/steam vincular|umbral|estado|probar|desvincular` → wishlist con avisos por DM cuando hay descuentos.\n" +
       "• `/updates` → novedades del servidor (solo admin/owner).\n" +
       "• `/eventos` → activa o pausa logs/personajes (admin).\n" +
@@ -87,7 +88,7 @@ function sectionEmbed(section) {
       "**Inmersión**\n" +
       "`/link` · `/log` · `/borrar-log` · `/ranking` · `/media` · `/inmersion-activa` · `/readathon` · `/calendario` · `/voting` · `/koreader` · `/bookmarks`\n\n" +
       "**Quizzes y duelos**\n" +
-      "`/quiz` · `/next` · `/practicar` · `/duelo` · `/comparar` · `/perfil` · `/logros` · `/recordatorio`\n\n" +
+      "`/quiz` · `/next` · `/practicar` · `/duelo` · `/comparar` · `/perfil` · `/logros` · `/recordatorio` · `/fallos`\n\n" +
       "**Social**\n" +
       "`/cumpleanos` · `/hora` · `/steam` · `/updates`\n\n" +
       "**Personajes y eventos**\n" +

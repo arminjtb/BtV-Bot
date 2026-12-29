@@ -30,6 +30,26 @@ class FakeDb {
     await this.updateOne({ _id: doc._id }, update, options);
     return this.findOne({ _id: doc._id });
   }
+  find(filter = {}) {
+    const matches = doc => Object.entries(filter).every(([k, v]) => {
+      if (v && typeof v === "object" && !(v instanceof Date)) {
+        if ("$lte" in v) {
+          const actual = doc[k];
+          return actual instanceof Date && actual.getTime() <= new Date(v.$lte).getTime();
+        }
+        if ("$ne" in v) return doc[k] !== v.$ne;
+        return true;
+      }
+      return doc[k] === v;
+    });
+    const docs = [...this.docs.values()].filter(matches).map(d => this.clone(d));
+    const cursor = {
+      limit() { return cursor; },
+      sort() { return cursor; },
+      async toArray() { return docs; }
+    };
+    return cursor;
+  }
 }
 
 test("quizPromise: recordatorios por etapas (1.º, 2.º y límite final) sin repetir", async () => {
@@ -185,7 +205,21 @@ test("quizPromise: startPromise guarda origen admin, motivo y roles previos", as
   assert.equal(completed.source, "admin");
 });
 
-test("quizPromise: forceQuizPromise quita roles Hanny, deja acceso + rol feo y guarda la promesa", async () => {
+test("quizPromise: parseDuration entiende s/m/h/d/w, compuestos y rechaza basura", () => {
+  assert.equal(quizPromise.parseDuration("30m"), 30 * 60 * 1000);
+  assert.equal(quizPromise.parseDuration("1h"), 60 * 60 * 1000);
+  assert.equal(quizPromise.parseDuration("1d"), 24 * 60 * 60 * 1000);
+  assert.equal(quizPromise.parseDuration("1w"), 7 * 24 * 60 * 60 * 1000);
+  assert.equal(quizPromise.parseDuration("45s"), 45 * 1000);
+  assert.equal(quizPromise.parseDuration(" 1d 12h "), 36 * 60 * 60 * 1000);
+  assert.equal(quizPromise.parseDuration("2h30m"), 2.5 * 60 * 60 * 1000);
+  assert.equal(quizPromise.parseDuration("1.5h"), 90 * 60 * 1000);
+  for (const bad of ["", "   ", "abc", "0d", "-1d", "1x", "d1", "1 d x", "1d 1", null, undefined]) {
+    assert.equal(quizPromise.parseDuration(bad), null, `debería rechazar: ${JSON.stringify(bad)}`);
+  }
+});
+
+test("quizPromise: forceQuizPromise quita TODOS los roles Hanny (incluido ハニー) y deja solo FE@ SIN QUIZ", async () => {
   const { forceQuizPromise } = await import("../lib/quizPromiseFlow.js");
   const umaru = (await import("../lib/umaru.js")).default;
   const config = (await import("../lib/config.js")).default;
@@ -211,7 +245,7 @@ test("quizPromise: forceQuizPromise quita roles Hanny, deja acceso + rol feo y g
   const guild = {
     id: "g1",
     roles: {
-      cache: { get: id => roles.get(id), values: () => roles.values() },
+      cache: { get: id => roles.get(id), values: () => roles.values(), has: id => roles.has(id) },
       create: async () => { throw new Error("no debería crear"); }
     }
   };
@@ -226,11 +260,12 @@ test("quizPromise: forceQuizPromise quita roles Hanny, deja acceso + rol feo y g
     now: new Date("2026-12-22T12:00:00Z")
   });
 
-  assert.equal(memberRoles.has(accessId), true);
+  assert.equal(memberRoles.has(accessId), false, "ハニー no debe quedarse");
   assert.equal(memberRoles.has("feo-role"), true);
   assert.equal(memberRoles.has(btv2), false);
   assert.equal(memberRoles.has(btv4), false);
-  assert.deepEqual([...res.removedRoleIds].sort(), [btv2, btv4].sort());
+  assert.deepEqual([...res.removedRoleIds].sort(), [accessId, btv2, btv4].sort());
+  assert.equal(res.suspendedUntil, null);
 
   const pending = await quizPromise.isPending(db, "77");
   assert.equal(pending.status, "pending");
@@ -239,14 +274,106 @@ test("quizPromise: forceQuizPromise quita roles Hanny, deja acceso + rol feo y g
   assert.equal(pending.reason, "prueba");
   assert.equal(pending.promiseRoleId, "feo-role");
   assert.equal(pending.accessRoleId, accessId);
+  assert.equal(pending.suspendedUntil, null);
   assert.deepEqual(pending.previousRoleIds, [accessId, btv2, btv4]);
 });
 
-test("suspender: comando admin con opción miembro obligatoria", async () => {
+test("quizPromise: suspensión con time guarda suspendedUntil y vencida devuelve acceso sin quiz", async () => {
+  const { forceQuizPromise, releaseExpiredSuspensions, buildSuspendedPrompt } = await import("../lib/quizPromiseFlow.js");
+  const umaru = (await import("../lib/umaru.js")).default;
+  const config = (await import("../lib/config.js")).default;
+  const db = new FakeDb();
+  const now = new Date("2026-12-29T12:00:00Z");
+  const accessId = config.UMARU.quizAccessRoleId;
+  const btv3 = umaru.HANNY_ROLES[2].roleId;
+  const roles = new Map([
+    [accessId, { id: accessId, name: "ハニー" }],
+    [btv3, { id: btv3, name: "ブルーハニー" }],
+    ["feo-role", { id: "feo-role", name: "FE@ SIN QUIZ" }]
+  ]);
+  const memberRoles = new Set([accessId, btv3]);
+  const member = {
+    id: "88",
+    displayName: "Test",
+    user: { username: "Test" },
+    roles: {
+      cache: { has: id => memberRoles.has(id) },
+      add: async id => { memberRoles.add(id); },
+      remove: async id => { memberRoles.delete(id); }
+    }
+  };
+  const sent = [];
+  const quizChannel = {
+    id: "quiz-entry",
+    isTextBased: () => true,
+    async send(payload) { sent.push(payload); return { id: "m1" }; }
+  };
+  const guild = {
+    id: "g1",
+    roles: {
+      cache: { get: id => roles.get(id), values: () => roles.values(), has: id => roles.has(id) },
+      create: async () => { throw new Error("no debería crear"); }
+    },
+    members: { fetch: async () => member },
+    channels: { cache: new Map([["quiz-entry", quizChannel]]), fetch: async () => quizChannel }
+  };
+
+  const res = await forceQuizPromise({
+    member, guild, db, adminId: "admin-1", channelId: "c1",
+    reason: "reflexión", durationMs: 24 * 60 * 60 * 1000, now
+  });
+  assert.equal(res.suspendedUntil.toISOString(), "2026-12-30T12:00:00.000Z");
+  assert.equal(memberRoles.has(accessId), false);
+  assert.equal(memberRoles.has(btv3), false);
+  assert.equal(memberRoles.has("feo-role"), true);
+  const pending = await quizPromise.isPending(db, "88");
+  assert.equal(pending.suspendedUntil.toISOString(), "2026-12-30T12:00:00.000Z");
+
+  const prompt = buildSuspendedPrompt(member, { suspendedUntil: res.suspendedUntil });
+  assert.match(prompt.content, /<@88>/);
+  assert.match(prompt.content, /<t:\d+:R>/);
+  assert.equal(prompt.components[0].components[0].data.custom_id, "quizpromise:help:88");
+
+  const client = {
+    db,
+    guilds: { cache: new Map([["g1", guild]]), fetch: async () => guild }
+  };
+
+  // Antes de vencer: no se libera.
+  let out = await releaseExpiredSuspensions(client, { now: new Date(now.getTime() + 60 * 1000) });
+  assert.equal(out.released.length, 0);
+  assert.equal(memberRoles.has(accessId), false);
+  assert.equal((await quizPromise.isPending(db, "88"))?.status, "pending");
+
+  // Al vencer: recupera ハニー y ブルーハニー, pierde FE@ SIN QUIZ, promesa completada y aviso.
+  out = await releaseExpiredSuspensions(client, { now: new Date(now.getTime() + 24 * 60 * 60 * 1000) });
+  assert.equal(out.released.length, 1);
+  assert.equal(out.released[0].userId, "88");
+  assert.equal(memberRoles.has(accessId), true);
+  assert.equal(memberRoles.has(btv3), true);
+  assert.equal(memberRoles.has("feo-role"), false);
+  const after = await quizPromise.getPromise(db, "88");
+  assert.equal(after.status, "completed");
+  assert.equal(after.completedBy, "timeout");
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].content, /Suspensión cumplida/);
+  assert.match(sent[0].content, /<@88>/);
+
+  // Una segunda pasada ya no hace nada.
+  out = await releaseExpiredSuspensions(client, { now: new Date(now.getTime() + 48 * 60 * 60 * 1000) });
+  assert.equal(out.released.length, 0);
+  assert.equal(sent.length, 1);
+});
+
+test("suspender: comando admin con opción miembro obligatoria y opción time opcional", async () => {
   const mod = await import("../commands/slash/suspender.js");
   const json = mod.default.data.toJSON();
   assert.equal(json.name, "suspender");
   const memberOpt = json.options.find(o => o.name === "miembro");
   assert.ok(memberOpt);
   assert.equal(memberOpt.required, true);
+  const timeOpt = json.options.find(o => o.name === "time");
+  assert.ok(timeOpt);
+  assert.equal(timeOpt.type, 3);
+  assert.ok(!timeOpt.required);
 });

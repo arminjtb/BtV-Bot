@@ -78,7 +78,7 @@ function sectionEmbed(section) {
       "• `/steam vincular|umbral|estado|probar|desvincular` → wishlist con avisos por DM cuando hay descuentos.\n" +
       "• `/updates` → novedades del servidor (solo admin/owner).\n" +
       "• `/eventos` → activa o pausa logs/personajes (admin).\n" +
-      "• `/suspender miembro [motivo]` → obliga a un miembro a repetir el quiz de Hanny (admin).\n\n" +
+      "• `/suspender miembro [motivo] [time]` → quita los roles Hanny y obliga a repetir el quiz; con `time` (ej. `1d`, `1w`) vuelve solo al cumplirse (admin).\n\n" +
       "Umaru también reacciona a menciones, logros, regresos, festivos y días especiales, siempre según tu rol Hanny."
     );
   } else if (section === "comandos") {
